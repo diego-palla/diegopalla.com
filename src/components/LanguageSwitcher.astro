@@ -1,0 +1,34 @@
+---
+import { dictionaries, LANGUAGES, type Language } from '../i18n';
+import { localizedPath } from '../i18n/routes';
+
+/**
+ * Header language switcher (FR-02, ADR-003): exactly three links to the
+ * localized routes; the current one carries `aria-current="page"`. The links
+ * stay plain (no hash) so they work without JavaScript; a tiny inline script
+ * in the layout appends the current anchor on click (progressive
+ * enhancement, NFR-03).
+ */
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const dict = dictionaries[lang];
+---
+
+<nav class="language-switcher" aria-label={dict.language.navLabel}>
+  {
+    LANGUAGES.map((target) => (
+      <a
+        href={localizedPath(target)}
+        lang={target}
+        hreflang={target}
+        data-language-link=""
+        aria-current={target === lang ? 'page' : undefined}
+      >
+        {dict.language[target]}
+      </a>
+    ))
+  }
+</nav>

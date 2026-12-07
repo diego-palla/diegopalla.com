@@ -26,6 +26,14 @@
 | T-012 | i18n routing (ES at `/`, `/gl/`, `/en/`), language switcher with `aria-current`, anchors preserved, `hreflang` + `x-default` | E2E-02, SEO checks | FR-02, FR-07 |
 | T-013 | Localized 404 page | E2E-04 | FR-06 |
 
+**Status (2026-12-07, executed and green; owner copy review open on the closure PR):**
+
+- [x] T-009 — `src/content.config.ts` (glob `about` + per-language `file()` collections), shared zod schemas in `src/schemas.ts`, typed dictionaries with identical key sets. UNIT-01 green (19/19) and BUILD-01 validates the collections. `id` fields added to timeline/project entries (Astro 5.18 `file()` requirement); all content fields transcribed exactly from `05 §4/§5`.
+- [x] T-010 — English copy on `/`, strictly from the allowlist. E2E-01 green on `/`. Owner review happens at the closure-PR acceptance (non-interactive run; the review is the recorded sign-off channel).
+- [x] T-011 — Spanish/Galician drafts on `/es/`, `/gl/`. E2E-01 green on both; the owner (native speaker) reviews the Galician (and Spanish) copy at the closure-PR acceptance.
+- [x] T-012 — E2E-02 green (switcher, `aria-current`, anchors preserved with a 7-line inline enhancement; no-JS fallback verified), SEO-basics green (per-language title/description, canonical, `hreflang` + `x-default`).
+- [x] T-013 — E2E-04 green: root `404.html` (EN, home link) plus localized `/es/404/` and `/gl/404/` (static-host limitation documented: GitHub Pages serves the root `404.html` for every unknown path).
+
 ## MF-03 — Design and theme
 
 | ID | Task | Acceptance criterion | Trace |

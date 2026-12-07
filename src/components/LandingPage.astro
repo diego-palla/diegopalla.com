@@ -1,0 +1,118 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import { dictionaries, type Language } from '../i18n';
+import { LINKS } from '../i18n/links';
+
+/**
+ * Landing body shared by the three localized routes (FR-01, FR-03, FR-04,
+ * FR-05). All copy comes from the content collections and the dictionary of
+ * the requested language: no user-facing literal lives in this component
+ * (NFR-07).
+ */
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const dict = dictionaries[lang];
+
+const about = await getEntry('about', `about.${lang}`);
+if (!about) {
+  throw new Error(`The "about" collection has no entry for language "${lang}".`);
+}
+const { Content: AboutBody } = await render(about);
+
+const experience =
+  lang === 'en'
+    ? await getCollection('experience-en')
+    : lang === 'es'
+      ? await getCollection('experience-es')
+      : await getCollection('experience-gl');
+// Newest position first; `YYYY-MM` compares correctly as a string.
+const timeline = [...experience].sort((a, b) => b.data.start.localeCompare(a.data.start));
+
+const projects =
+  lang === 'en'
+    ? await getCollection('projects-en')
+    : lang === 'es'
+      ? await getCollection('projects-es')
+      : await getCollection('projects-gl');
+// The JSON files already list the projects in the approved order (05 §5).
+const projectCards = [...projects];
+
+const contactLinks = [
+  { url: LINKS.linkedinProfile, label: dict.contact.linkedin },
+  { url: LINKS.githubProfile, label: dict.contact.github },
+];
+---
+
+<div class="hero">
+  <h1>{dict.hero.title}</h1>
+  <p>{dict.hero.tagline}</p>
+</div>
+
+<section id="about">
+  <h2>{dict.sections.about}</h2>
+  <p>{about.data.summary}</p>
+  {about.data.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+  {about.body && about.body.trim().length > 0 && <AboutBody />}
+</section>
+
+<section id="experience">
+  <h2>{dict.sections.experience}</h2>
+  <ol class="timeline">
+    {
+      timeline.map((entry) => (
+        <li>
+          <h3>{entry.data.role}</h3>
+          <p class="entry-org">{entry.data.org}</p>
+          <p class="entry-period">
+            {entry.data.start} – {entry.data.end ?? dict.experience.present}
+          </p>
+          <p class="entry-location">{entry.data.location}</p>
+          {entry.data.note && <p class="entry-note">{entry.data.note}</p>}
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<section id="projects">
+  <h2>{dict.sections.projects}</h2>
+  {
+    projectCards.map((project) => (
+      <article class="project-card">
+        <h3>{project.data.title}</h3>
+        {project.data.url && (
+          <p class="project-link">
+            <a href={project.data.url}>{dict.projects.visit}</a>
+          </p>
+        )}
+        <p>{project.data.description}</p>
+        {project.data.tech.length > 0 && (
+          <ul class="tech-list">
+            {project.data.tech.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+      </article>
+    ))
+  }
+</section>
+
+<section id="contact">
+  <h2>{dict.sections.contact}</h2>
+  <p>{dict.contact.intro}</p>
+  <ul class="contact-list">
+    {
+      contactLinks.map((link) => (
+        <li>
+          <a href={link.url} rel="me">
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,25 +1,93 @@
 ---
+import '../styles/base.css';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { dictionaries, type Language } from '../i18n';
+import { LINKS } from '../i18n/links';
+import { LANGUAGE_ROUTES, localizedPath } from '../i18n/routes';
+
+/**
+ * Shared page shell for every route: `<html lang>`, SEO head, header with
+ * the identity and the language switcher, `<main>` slot and footer. All
+ * user-facing copy comes from the dictionary of the page language (NFR-07).
+ */
 interface Props {
+  /** Page language: drives `<html lang>`, header and footer copy. */
+  lang: Language;
+  /** Browser tab title (dictionary-owned). */
   title: string;
-  description?: string;
+  /** Meta description (dictionary-owned). */
+  description: string;
+  /**
+   * Route path used to build the canonical URL; omit it on pages without a
+   * canonical (the 404 pages), which also skips the hreflang alternates.
+   */
+  canonicalPath?: string;
 }
 
-const { title, description = title } = Astro.props;
-const year = new Date().getFullYear();
+const { lang, title, description, canonicalPath } = Astro.props;
+const dict = dictionaries[lang];
+
+const site = Astro.site;
+if (!site) {
+  throw new Error('The astro.config "site" option is required for canonical and hreflang URLs.');
+}
+const canonical = canonicalPath === undefined ? undefined : new URL(canonicalPath, site).href;
+const alternates = [
+  ...Object.entries(LANGUAGE_ROUTES).map(([hreflang, path]) => ({
+    hreflang,
+    href: new URL(path, site).href,
+  })),
+  { hreflang: 'x-default', href: new URL(LANGUAGE_ROUTES.en, site).href },
+];
+
+const copyright = dict.footer.copyright.replace('{year}', String(new Date().getFullYear()));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      canonical && (
+        <Fragment>
+          <link rel="canonical" href={canonical} />
+          {alternates.map((alternate) => (
+            <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+          ))}
+        </Fragment>
+      )
+    }
+    <script is:inline>
+      // Progressive enhancement (ADR-003): keep the current anchor when the
+      // visitor switches language. Without JavaScript the switcher links
+      // still navigate to the plain localized routes (NFR-03).
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var link = target.closest('a[data-language-link]');
+        if (link && location.hash) link.setAttribute('href', link.pathname + location.hash);
+      });
+    </script>
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">{dict.skipToContent}</a>
+    <header>
+      <div class="identity">
+        <a class="identity-link" href={localizedPath(lang)}>{dict.header.name}</a>
+        <p class="identity-role">{dict.header.role}</p>
+      </div>
+      <LanguageSwitcher lang={lang} />
+    </header>
+    <main id="main">
+      <slot />
+    </main>
     <footer>
-      <p>© {year} Diego Palla. All rights reserved.</p>
+      <p>{copyright}</p>
+      <p>{dict.footer.license}</p>
+      <p><a href={LINKS.sourceRepository}>{dict.footer.source}</a></p>
     </footer>
   </body>
 </html>

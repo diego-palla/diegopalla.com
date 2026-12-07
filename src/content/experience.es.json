@@ -1,0 +1,15 @@
+[
+  { "id": "plain-concepts-2023-11", "role": "Responsable de Ingeniería", "org": "Plain Concepts", "start": "2023-11", "location": "A Coruña" },
+  { "id": "plain-concepts-2021-07", "role": "Ingeniero de Desarrollo de Software", "org": "Plain Concepts", "start": "2021-07", "location": "A Coruña", "note": "SDE track" },
+  { "id": "tokiota-2018-06", "role": "Arquitecto de Desarrollo y Cloud", "org": "TOKIOTA", "start": "2018-06", "end": "2021-07", "location": "A Coruña" },
+  { "id": "softtek-2017-09", "role": "Líder de Equipo", "org": "Softtek", "start": "2017-09", "end": "2018-05", "location": "A Coruña" },
+  { "id": "softtek-2015-10", "role": "Responsable de Proyecto — Inditex (mantenimiento de almacenes, IMMS)", "org": "Softtek", "start": "2015-10", "end": "2017-09", "location": "Arteixo" },
+  { "id": "softtek-2015-03", "role": "Líder de Proyecto (.NET, SCRUM, TeamCity, Octopus, JIRA)", "org": "Softtek", "start": "2015-03", "end": "2015-09", "location": "A Coruña" },
+  { "id": "softtek-2014-11", "role": "Ingeniero de Software", "org": "Softtek", "start": "2014-11", "end": "2015-03", "location": "A Coruña" },
+  { "id": "aracnosoft-2014-04", "role": "Ingeniero de Software", "org": "AracnoSoft", "start": "2014-04", "end": "2014-11", "location": "A Coruña" },
+  { "id": "sawadeesoft-2013-03", "role": "Ingeniero de Software", "org": "SawadeeSoft Limited", "start": "2013-03", "end": "2014-02", "location": "Dublin" },
+  { "id": "mn-program-2012-02", "role": "Analista IT — Programador de Proyecto (movilidad + integración web)", "org": "MN program Software de gestión", "start": "2012-02", "end": "2013-02", "location": "A Coruña" },
+  { "id": "nextgal-2008-10", "role": "Líder de Equipo", "org": "Nextgal Soluciones Informáticas", "start": "2008-10", "end": "2012-02", "location": "A Coruña" },
+  { "id": "liteyca-2007-07", "role": "Desarrollador de Software", "org": "Liteyca", "start": "2007-07", "end": "2008-10", "location": "A Coruña" },
+  { "id": "pc-bis-2005-08", "role": "Técnico Informático", "org": "PC-Bis", "start": "2005-08", "end": "2006-02", "location": "A Coruña" }
+]

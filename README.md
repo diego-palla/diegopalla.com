@@ -86,6 +86,8 @@ Open the repository folder in VS Code:
 | Gate | Command |
 | --- | --- |
 | BUILD-01 | `npm run check && npm run build` |
+| UNIT-01 | `npm test` (Vitest; dictionary completeness + collection invariants) |
+| E2E-01…04 | `npm run test:e2e` (Playwright, config in `e2e/playwright.config.ts`; builds and serves `dist/` first) |
 | LANG-01 | `git add -A && python scripts/language_guard.py --check` |
 | CONTENT-01 | `public-content-audit` skill (secret + personal-data scan) |
 

@@ -1,0 +1,10 @@
+[
+  { "id": "laliga-dsp", "title": "LaLiga DSP", "description": "Trabajo en una plataforma de ciencia de datos, 2020–2021.", "tech": ["Data science"], "featured": true },
+  { "id": "imms-inditex", "title": "IMMS — Inditex", "description": "Sistema de gestión de mantenimiento, 2015–2017.", "tech": [], "featured": true },
+  { "id": "worldremit-services", "title": "WorldRemit Services", "description": "Desarrollo para WorldRemit (contratado a través de Softtek), 2014–2015.", "tech": [], "featured": true, "url": "https://worldremit.com" },
+  { "id": "mn-agenda", "title": "MN Agenda (Android / iOS)", "description": "Aplicaciones que sincronizan contactos, notas y tareas con el servidor MNprogram, 2013.", "tech": ["Android", "iOS"], "featured": false },
+  { "id": "mnprogramweb", "title": "MNProgramWeb", "description": "CRM basado en web, 2012–2013.", "tech": ["Web", "CRM"], "featured": false, "url": "https://mnprogramweb.net" },
+  { "id": "bicicoruna", "title": "Bicicoruña", "description": "Sitio web de la comunidad ciclista, 2009.", "tech": [], "featured": false, "url": "https://bicicoruna.es" },
+  { "id": "nextgal", "title": "Nextgal", "description": "Sitio de servicios de IT, 2009.", "tech": [], "featured": false, "url": "https://nextgal.es" },
+  { "id": "switch-poker", "title": "Switch Poker / Switch Poker Network", "description": "Trabajo en una plataforma de póker para móvil.", "tech": [], "featured": false, "url": "https://switchpoker.com" }
+]

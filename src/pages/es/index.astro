@@ -1,0 +1,17 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { dictionaries } from '../../i18n';
+import { LANGUAGE_ROUTES } from '../../i18n/routes';
+
+const dict = dictionaries.es;
+---
+
+<BaseLayout
+  lang="es"
+  title={dict.site.title}
+  description={dict.site.description}
+  canonicalPath={LANGUAGE_ROUTES.es}
+>
+  <LandingPage lang="es" />
+</BaseLayout>
