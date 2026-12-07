@@ -11,6 +11,7 @@
 | MF-03 | Design and theme | [ ] | — | — | — |
 | MF-04 | Quality gates | [ ] | — | — | — |
 | MF-05 | Deploy and DNS | [ ] | — | — | — |
+| MF-06 | Astro 7 upgrade | [ ] | — | — | Planned after MF-05 (owner decision 2026-12-07) |
 
 ## MF-01 gate evidence (2026-12-07)
 
@@ -53,6 +54,7 @@
 | 2026-12-07 (MF-01) | Every change lands through a pull request from now on; the owner merges (direct pushes to `master` discontinued after the initial MF-01 push) |
 | 2026-12-07 (MF-01) | CI is change-aware: build/check run only when code, config or workflows change; the language guard always runs (docs and ADRs included); docs-only pushes do not redeploy Pages |
 | 2026-12-07 (tooling) | VS Code workspace config added (`.vscode/`: launch configs for the Astro dev server and the language guard, tasks for the gates, recommended extensions, settings) and documented in the README |
+| 2026-12-07 | Astro 7 upgrade approved as **MF-06**, a new final micro-phase after MF-05 (ADR-001 amended) |
 
 ## Pending points for user review
 
@@ -67,5 +69,5 @@ Handled **one by one**, without moving forward without approval:
 7. ~~Tenure figure~~ — **resolved 2026-12-07:** 20 years.
 8. **Domain renewal (operational reminder, stays open):** the renewal of `diegopalla.com` (provider, date, cost) is tracked **only in the owner's private notes outside this repository**; the orchestrator re-checks with the owner at MF-05 that it is covered.
 9. ~~NAS agentic runner~~ — **resolved 2026-12-07:** registered and verified with a safe no-op dispatch in MF-01 (T-025); the credit/subscription prerequisite remains outside this repo's scope.
-10. **`npm audit` advisories (open):** the Astro 5 tree reports 5 advisories (1 low, 3 high, 1 critical); the automated fix jumps to Astro 7, which contradicts ADR-001. Decide in MF-04 whether to keep Astro 5 (most advisories affect SSR/endpoints unused by this static site) or propose an ADR-001 change.
+10. **`npm audit` advisories (planned):** the Astro 5 tree reports 5 advisories (1 low, 3 high, 1 critical). The owner decided on 2026-12-07 to upgrade to Astro 7 in **MF-06** (after MF-05); until then the project stays on Astro 5.
 11. **MF-01 approval:** the closure pull request awaits the owner's review and merge before MF-02 starts.
