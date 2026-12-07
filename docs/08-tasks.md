@@ -1,0 +1,53 @@
+# 08 — Tasks
+
+**Version:** 0.1 (Phase 0 draft) · **Traceability:** FR/NFR ids reference `02-specification.md`; gates reference `06-test-plan.md`
+
+## MF-01 — Repo foundations and CI
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-001 | Initialize the git repository on branch `master` with the owner's local commit identity and the Phase 0 artifacts as the first commit | `git status` clean; `git log` shows one commit; identity verified | — |
+| T-002 | Create the public GitHub repository `diego-palla/diegopalla.com` and push (with explicit user confirmation) | Repository URL reachable; branch `master` | — |
+| T-003 | Astro 5 + TypeScript minimal project: `output: 'static'`, strict TS, empty landing placeholder | `npm ci && npm run build` green; `dist/` produced | BUILD-01 |
+| T-004 | CI workflow `ci.yml` on `ubuntu-latest` + Node 22: `npm ci`, `astro check`, build, language guard | First CI run green | BUILD-01, LANG-01 |
+| T-005 | Pages skeleton: `public/CNAME` (`www.diegopalla.com`) + `deploy-pages.yml` publishing the preview at `diego-palla.github.io/diegopalla.com` | Preview URL serves the placeholder | — |
+| T-006 | `LICENSE` (MIT) + content copyright notice in README and site footer | Files present and referenced | — |
+| T-007 | Port `scripts/language_guard.py` with `language-guard-allowlist.txt` (`src/content/**`, `src/i18n/**`) | `--check` green on the tree | LANG-01, NFR-08 |
+| T-008 | README "Local development" section: `npm ci`, `npm run dev`, `npm run build`, `astro check`, gates list | Relative links verified | — |
+| T-025 | Register the repository with the NAS `agentic-runner` (multi-project dispatch, vault-manager pending point 5) and run a safe no-op dispatch test (`confirm=false`, no push) | Runner accepts the project; safe dispatch result recorded; without credits the run is documented as preflight-blocked and real MFs stay local | — |
+
+## MF-02 — Content and i18n
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-009 | Content collections: zod schemas for about/experience/projects per language; dictionaries `src/i18n/{en,es,gl}.ts` with enforced identical key sets | Build validates collections; missing key fails UNIT-01 | NFR-07 |
+| T-010 | English copy for all sections (default route), drafted only from the allowlisted facts; owner reviews and may rewrite files | E2E-01 green on `/`; owner sign-off recorded in the MF report | FR-01, FR-03 |
+| T-011 | Spanish and Galician translations (owner, native speaker, reviews Galician) | E2E-01 green on `/es/`, `/gl/`; owner sign-off | FR-01 |
+| T-012 | i18n routing (ES at `/`, `/gl/`, `/en/`), language switcher with `aria-current`, anchors preserved, `hreflang` + `x-default` | E2E-02, SEO checks | FR-02, FR-07 |
+| T-013 | Localized 404 page | E2E-04 | FR-06 |
+
+## MF-03 — Design and theme
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-014 | Design tokens per ADR-005 (colors, type scale, spacing, radii) + light/dark themes with `prefers-color-scheme` and no-flash toggle; contrast AA in both themes | A11Y contrast checks; E2E-01 | FR-08, NFR-01 |
+| T-015 | Layout: header/footer, sections, timeline and project cards, responsive breakpoints | E2E-01; manual responsive check recorded | FR-01, FR-04 |
+| T-016 | Profile photo: copy from staging, optimize (≤ 100 KB), localized descriptive `alt`, lazy-load | E2E-01, LH-01 | FR-09 |
+
+## MF-04 — Quality gates
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-017 | Vitest suite: dictionary completeness, collection invariants (no empty strings, link formats) | UNIT-01 green | NFR-07 |
+| T-018 | Playwright E2E: E2E-01…04 on the three routes | Green in CI | FR-01…06 |
+| T-019 | axe in Playwright: 0 serious/critical per route | A11Y-01 green | NFR-01 |
+| T-020 | Lighthouse budgets ≥ 90 ×4 per route, wired to CI or recorded per MF | LH-01 green | NFR-02 |
+| T-021 | SEO pack: per-language meta/OG, `sitemap.xml`, `robots.txt`, favicon set | SEO-01 green | FR-07 |
+
+## MF-05 — Deploy and DNS
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-022 | Production Pages deployment from `master` via Actions | `diego-palla.github.io/diegopalla.com` serves the final site | — |
+| T-023 | Owner-executed DNS runbook at the registrar (CNAME `www`, apex A records or forward, TXT verification if requested, Enforce HTTPS) — documented in `11-infrastructure.md`, never executed by agents | `www.diegopalla.com` resolves over HTTPS | — |
+| T-024 | Production verification: all gates re-run against `https://www.diegopalla.com`; final MF report | All gates green in production; `SECRET_SCAN=CLEAN`, `CONTENT_SCAN=CLEAN` | `06-test-plan.md §5` |

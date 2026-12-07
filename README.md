@@ -1,0 +1,59 @@
+# diegopalla.com — Personal website (SDD project)
+
+Public personal website of Diego Manuel Palla Nogueira: a static, trilingual hub
+(about, experience, projects, contact) served on GitHub Pages under
+**www.diegopalla.com**, built with a *Spec-Driven Development* workflow.
+
+> **Status:** see [`docs/progress.md`](docs/progress.md) for the current state and the next micro-phase.
+
+## Base decisions (frozen in this iteration)
+
+| Decision | Value |
+| --- | --- |
+| Purpose | Personal hub: about, experience, projects and contact links |
+| Site type | Static, zero-JS baseline; no backend, no database, no secrets |
+| Stack | Astro 5 + TypeScript (Vite build), Node 22 |
+| Content | Markdown/TS content collections with user-editable copy |
+| Languages | English (default, served at `/`), Spanish (`/es/`) and Galician (`/gl/`) |
+| Hosting | GitHub Pages (public repo `diego-palla/diegopalla.com`), deployed by GitHub Actions |
+| Domain | `www.diegopalla.com` via the registrar's DNS (CNAME); registrar changes are executed only by the owner |
+| Quality gates | WCAG 2.2 AA + Lighthouse ≥ 90 in the four categories, per language route |
+| Privacy | No analytics, no cookies, no third-party requests; personal data limited to the allowlist in [`docs/04-content-and-data-policy.md`](docs/04-content-and-data-policy.md) |
+| License | Code: MIT · Site content: © Diego Palla, all rights reserved |
+| Commit identity | The owner's, configured locally in git (never committed) |
+| Out of MVP | Blog, analytics, CV PDF, contact form/e-mail, private-project details |
+
+## Artifact index
+
+| Document | Content |
+| --- | --- |
+| [`docs/01-product-brief.md`](docs/01-product-brief.md) | Purpose, audience, scope and principles |
+| [`docs/02-specification.md`](docs/02-specification.md) | User stories, functional and non-functional requirements, acceptance criteria |
+| [`docs/03-architecture.md`](docs/03-architecture.md) | Static architecture, build and deploy pipeline |
+| [`docs/04-content-and-data-policy.md`](docs/04-content-and-data-policy.md) | Personal-data allowlist and public-repository rules |
+| [`docs/05-information-architecture.md`](docs/05-information-architecture.md) | Pages, sections, URL map, content model and approved facts |
+| [`docs/06-test-plan.md`](docs/06-test-plan.md) | Testing strategy and CI gates |
+| [`docs/07-plan.md`](docs/07-plan.md) | Phases and micro-phase map |
+| [`docs/08-tasks.md`](docs/08-tasks.md) | Backlog broken down and executable by an agent |
+| [`docs/09-agentic-workflow.md`](docs/09-agentic-workflow.md) | Micro-phases, rules and templates of the agentic flow |
+| [`docs/10-agent-roles.md`](docs/10-agent-roles.md) | Available agents, roles, coordination and escalation |
+| [`docs/11-infrastructure.md`](docs/11-infrastructure.md) | GitHub Pages, DNS runbook and CI |
+| [`docs/progress.md`](docs/progress.md) | Execution status and log |
+| [`docs/language.md`](docs/language.md) | Repository language policy |
+| [`AGENTS.md`](AGENTS.md) | Persistent OpenCode instructions for this repo |
+| [`docs/adr/`](docs/adr/) | Architectural decisions (ADR-001 … ADR-005) |
+| [`.opencode/agents/`](.opencode/agents/) | Custom agents: `orchestrator`, `qa`, `implementer` and `devops` |
+| [`.opencode/commands/flow.md`](.opencode/commands/flow.md) | `/flow MF-xx` command: selects `orchestrator` and runs one micro-phase |
+| [`.opencode/skills/`](.opencode/skills/) | On-demand skills: `public-content-audit` |
+
+## Agentic workflow
+
+1. Review and approve the artifacts (brief, spec, policy, plan, tasks, ADRs).
+2. Run **one micro-phase at a time** following `docs/09-agentic-workflow.md` (`/flow MF-xx`).
+3. Verify the MF gates and update `docs/progress.md`.
+4. Wait for approval before the next MF. Every change keeps the spec → task → test traceability.
+
+## Local development
+
+Documented and wired in MF-01 (task T-008): `npm ci`, `npm run dev`, `npm run build`,
+`astro check` and the full gate list with examples.
