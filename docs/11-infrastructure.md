@@ -16,7 +16,7 @@
 | Certificate | Let's Encrypt, issued by GitHub after the custom domain resolves; **Enforce HTTPS** enabled manually |
 | Domain | `diegopalla.com` at a third-party registrar; DNS managed by the owner in the registrar's panel (renewal covered via the owner's private notes) |
 | Secrets | **None.** The repository has no secrets, no SOPS, no environments — by design (public repo) |
-| Agentic runner | Local by default; the NAS `agentic-runner` is registered in MF-01 (T-025) as the multi-project pilot — real dispatch needs credits/subscription and stays preflight-blocked until then |
+| Agentic runner | Local by default; the NAS `agentic-runner` is registered and verified in MF-01 (T-025) as the multi-project pilot (safe no-op dispatch green, 2026-12-07) |
 
 ## 2. DNS records to set at the registrar (executed by the user, MF-05)
 
@@ -50,7 +50,7 @@ Notes:
 - **CI logs are public**: workflows must never print personal data; the content audit gate covers this.
 - **Pages limits:** static output fits comfortably in the artifact size limits; no serverless functions are used.
 - **Rollback:** `deploy-pages.yml` deploys the last green `master` build; reverting a commit and pushing restores the previous site (with user confirmation for pushes).
-- **NAS runner (pilot from MF-01, T-025):** this repository is the first client of the multi-project `agentic-runner` (vault-manager pending point 5). Registration and a safe no-op dispatch (`confirm=false`, no push) happen in MF-01; without credits the dispatch is preflight-blocked, which is recorded as such, and MFs keep running locally. The `public-content-audit` procedure travels in the dispatch prompt or in the agent image (portability note in the skill). Nothing in this repo depends on the runner.
+- **NAS runner (pilot from MF-01, T-025):** this repository is the first client of the multi-project `agentic-runner` (vault-manager pending point 5). Registration and a safe no-op dispatch (`confirm=false`, no push) are verified in MF-01 (§4). The `public-content-audit` procedure travels in the dispatch prompt or in the agent image (portability note in the skill). Nothing in this repo depends on the runner.
 
 ### Agentic runner (T-025)
 
@@ -73,4 +73,4 @@ gh workflow run agentic.yml --repo diego-palla/agentic-runner \
 
 Equivalent web form: Actions -> Agentic Runner -> Run workflow with `target_repo=diego-palla/diegopalla.com`, `mf=MF-01`, `profile=go`, `confirm=false`.
 
-**Status (2026-12-07): pending.** The remote repository exists (`https://github.com/diego-palla/diegopalla.com`, created with `gh`) and `gh` is authenticated as `diego-palla`. Still pending: the first push, `TARGET_PAT` access to the new repository and Go credits/subscription (the preflight would fail with 401/403). The safe dispatch will be attempted after the MF-01 push; record the run URL here when it happens.
+**Status (2026-12-07): verified.** `TARGET_PAT` has access to the repository, the Go subscription is active and the safe no-op dispatch succeeded (2026-12-07; see the `Agentic Runner` workflow history in `diego-palla/agentic-runner`): checkout, protected paths resolved, image and profile verified; no micro-phase run and no PR, as expected with `confirm=false`. Real MFs can be dispatched from now on; the runner opens `agent/<mf>-<run_id>` pull requests and never pushes to `master`.

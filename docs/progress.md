@@ -1,18 +1,29 @@
 # Implementation progress
 
-**Global status:** **Phase 0 approved by the user on 2026-12-07** ("Aprobar y seguir") after the one-by-one veto review: design variant A confirmed; default language changed to **English at the root** (`/` EN, `/es/` ES, `/gl/` GL — ADR-003 amended); private projects excluded from the MVP; no Twitter/X link; the owner reviews the Galician copy in MF-02; the approved tenure figure is **20 years**; the domain renewal stays as an operational reminder; the NAS `agentic-runner` integration is promoted to MF-01 (T-025) as the multi-project pilot, preflight-blocked without credits. Same day, a privacy correction removed registrar data (provider, renewal date, pricing) from all artifacts and added it to the forbidden list of `04-content-and-data-policy.md`; caught before git initialization, so there is no history exposure. No micro-phase has run; the repository is not yet git-initialized (that is MF-01, T-001). Next step: `/flow MF-01`.
+**Global status:** Phase 0 approved by the user on 2026-12-07. **MF-01 executed and green the same day**: repository public at `github.com/diego-palla/diegopalla.com`, Astro skeleton building, CI green, Pages preview live at `https://diego-palla.github.io/diegopalla.com/`, license and language guard in place, NAS `agentic-runner` registration verified with a safe no-op dispatch. The closure is delivered as a pull request; the owner merges it (direct pushes to `master` are now blocked by a ruleset). Next: **MF-02 (Content and i18n)** after the owner approves MF-01.
 
 > This file is updated at the end of each micro-phase. Do not mark `[x]` without green gates.
 
 | MF | Name | Status | Date | Gates | Notes |
 | --- | --- | --- | --- | --- | --- |
-| MF-01 | Repo foundations and CI | [ ] | — | — | — |
+| MF-01 | Repo foundations and CI | [x] | 2026-12-07 | BUILD-01 ✅ · LANG-01 ✅ · CONTENT-01 ✅ (`SECRET_SCAN=CLEAN` · `CONTENT_SCAN=CLEAN`) · CI green · Pages preview live | T-001…T-008 done; T-025 safe no-op dispatch green (no PR); closure PR pending owner merge |
 | MF-02 | Content and i18n | [ ] | — | — | — |
 | MF-03 | Design and theme | [ ] | — | — | — |
 | MF-04 | Quality gates | [ ] | — | — | — |
 | MF-05 | Deploy and DNS | [ ] | — | — | — |
 
-## Decision log during Phase 0
+## MF-01 gate evidence (2026-12-07)
+
+| Gate | Command / check | Result |
+| --- | --- | --- |
+| BUILD-01 | `npm ci` · `npx astro check` · `npm run build` | ✅ 0 errors · 1 page built |
+| LANG-01 | `python scripts/language_guard.py --check` | ✅ `LANGUAGE_GUARD=OK allowed=2` |
+| CONTENT-01 | `public-content-audit` (tree scan) | ✅ `SECRET_SCAN=CLEAN` · `CONTENT_SCAN=CLEAN` |
+| CI | GitHub Actions `CI` (first push, 2026-12-07) | ✅ success |
+| Pages | `Deploy to GitHub Pages` (rerun after enabling Pages) | ✅ preview serves the placeholder |
+| T-025 | Safe dispatch `confirm=false` on `agentic-runner` (2026-12-07) | ✅ checkout + protected paths + image verified; no MF run, no PR |
+
+## Decision log
 
 | Date | Decision |
 | --- | --- |
@@ -36,12 +47,17 @@
 | 2026-12-07 (review) | Domain renewal kept as an operational reminder tracked in the owner's private notes (never in this repo); registrar operations are user-only |
 | 2026-12-07 (review) | NAS `agentic-runner` integration **promoted to MF-01 as T-025** (multi-project pilot, vault-manager pending point 5); safe no-op dispatch, preflight-blocked without credits |
 | 2026-12-07 (correction) | Registrar data (provider, renewal date, pricing) removed from every repository artifact; added to the forbidden list of `04`; details live only in the owner's private notes outside the repo. Caught pre-git-init: no exposure |
+| 2026-12-07 (MF-01) | `public/CNAME` deferred to MF-05: a deployed CNAME redirects the Pages preview to the custom domain before DNS exists (owner-approved T-005 amendment) |
+| 2026-12-07 (MF-01) | Language guard: the allowlist is limited to the translation paths (`src/content/**`, `src/i18n/**`); the heuristic ignores the EN/ES language codes and no longer flags accents alone (proper nouns in English docs) — owner directive |
+| 2026-12-07 (MF-01) | Repository hardened (owner-approved): `master` ruleset (pull request required, `Build and language gates` check, no force-push or deletion, no bypass), secret scanning + push protection enabled, PR creation limited to collaborators |
+| 2026-12-07 (MF-01) | Every change lands through a pull request from now on; the owner merges (direct pushes to `master` discontinued after the initial MF-01 push) |
+| 2026-12-07 (MF-01) | CI is change-aware: build/check run only when code, config or workflows change; the language guard always runs (docs and ADRs included); docs-only pushes do not redeploy Pages |
 
 ## Pending points for user review
 
 Handled **one by one**, without moving forward without approval:
 
-1. ~~**Phase 0 final approval**~~ — **resolved 2026-12-07:** approved by the user ("Aprobar y seguir"). MF-01 can start on request.
+1. ~~**Phase 0 final approval**~~ — **resolved 2026-12-07:** approved by the user ("Aprobar y seguir").
 2. ~~Design veto window~~ — **resolved 2026-12-07:** variant A "Atlantic minimal" confirmed.
 3. ~~Default language~~ — **resolved 2026-12-07:** English at the root; Spanish and Galician prefixed.
 4. ~~Private projects~~ — **resolved 2026-12-07:** excluded from the MVP.
@@ -49,4 +65,6 @@ Handled **one by one**, without moving forward without approval:
 6. ~~Galician copy~~ — **resolved 2026-12-07:** owner reviews it in MF-02.
 7. ~~Tenure figure~~ — **resolved 2026-12-07:** 20 years.
 8. **Domain renewal (operational reminder, stays open):** the renewal of `diegopalla.com` (provider, date, cost) is tracked **only in the owner's private notes outside this repository**; the orchestrator re-checks with the owner at MF-05 that it is covered.
-9. ~~NAS agentic runner~~ — **resolved 2026-12-07:** promoted to MF-01 (T-025) as the multi-project pilot; the credit/subscription prerequisite (vault-manager pending point 7) remains outside this repo's scope.
+9. ~~NAS agentic runner~~ — **resolved 2026-12-07:** registered and verified with a safe no-op dispatch in MF-01 (T-025); the credit/subscription prerequisite remains outside this repo's scope.
+10. **`npm audit` advisories (open):** the Astro 5 tree reports 5 advisories (1 low, 3 high, 1 critical); the automated fix jumps to Astro 7, which contradicts ADR-001. Decide in MF-04 whether to keep Astro 5 (most advisories affect SSR/endpoints unused by this static site) or propose an ADR-001 change.
+11. **MF-01 approval:** the closure pull request awaits the owner's review and merge before MF-02 starts.

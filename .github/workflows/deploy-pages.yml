@@ -1,12 +1,20 @@
 # GitHub Pages deployment for diegopalla.com (MF-01 skeleton, T-005).
 # MF-01 publishes the preview only at https://diego-palla.github.io/diegopalla.com/ with BASE_PATH.
 # The production custom-domain deployment (www.diegopalla.com, public/CNAME + DNS) is completed in MF-05 (T-022/T-023).
+# Only site-affecting paths trigger a redeploy: docs-only or ADR-only pushes do not rebuild the site.
 
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [master]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'astro.config.mjs'
+      - 'tsconfig.json'
+      - 'public/**'
   workflow_dispatch:
 
 permissions:

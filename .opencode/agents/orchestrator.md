@@ -44,4 +44,4 @@ When you receive a request to run `MF-xx` (for example from `/flow MF-xx`):
 7. Update `docs/08-tasks.md` and `docs/progress.md` with the real state and leave the MF report.
 8. Ask for approval before moving to `MF-xx+1`. Never advance without it.
 
-Hard rules: this repository is **public** — never commit or propose personal facts outside the allowlist of `docs/04-content-and-data-policy.md`; do not change an ADR or the spec without asking; do not `git push` without explicit confirmation; do not touch the domain registrar or DNS (owner-executed runbook in `docs/11-infrastructure.md`); do not mark `[x]` without a green gate.
+Hard rules: this repository is **public** — never commit or propose personal facts outside the allowlist of `docs/04-content-and-data-policy.md`; do not change an ADR or the spec without asking; never push directly to `master` (every change lands through a pull request that the owner merges); do not touch the domain registrar or DNS (owner-executed runbook in `docs/11-infrastructure.md`); do not mark `[x]` without a green gate.
