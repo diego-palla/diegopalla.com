@@ -1,6 +1,6 @@
 # ADR-001 — Astro static stack
 
-**Status:** accepted (Phase 0, 2026-12-07) · **Scope:** site framework
+**Status:** accepted (Phase 0, 2026-12-07; amended 2026-12-07: Astro 7 upgrade planned as MF-06) · **Scope:** site framework
 
 ## Context
 
@@ -27,3 +27,11 @@ allowed interactive island is the theme toggle (degrading to CSS-only).
 - Zero-JS baseline makes Lighthouse ≥ 90 (NFR-02) realistic without tuning heroics.
 - The team/agents must know Astro conventions (small learning cost, offset by docs).
 - Upgrades are minor-version bumps with migration notes; pinned in `package.json`.
+
+## Amendment (2026-12-07)
+
+The owner approved upgrading to **Astro 7** as a new final micro-phase
+(**MF-06**, after MF-05) to clear the `npm audit` advisories of the Astro 5
+tree. Until MF-06 runs, the project stays on Astro 5.18.x. MF-06 must re-run
+every gate, resolve the audit and update the Decision section above to the new
+major.

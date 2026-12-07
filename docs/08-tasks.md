@@ -51,3 +51,12 @@
 | T-022 | Production Pages deployment from `master` via Actions, adding `public/CNAME` (`www.diegopalla.com`) at the cutover | Pages site configured with the custom domain | — |
 | T-023 | Owner-executed DNS runbook at the registrar (CNAME `www`, apex A records or forward, TXT verification if requested, Enforce HTTPS) — documented in `11-infrastructure.md`, never executed by agents | `www.diegopalla.com` resolves over HTTPS | — |
 | T-024 | Production verification: all gates re-run against `https://www.diegopalla.com`; final MF report | All gates green in production; `SECRET_SCAN=CLEAN`, `CONTENT_SCAN=CLEAN` | `06-test-plan.md §5` |
+
+## MF-06 — Astro 7 upgrade
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-026 | Upgrade `astro` to the current 7.x (plus `@astrojs/check` and TypeScript; drop the pinned language-server override if it is no longer needed), fix breaking config/API changes, amend ADR-001 and `03-architecture.md` | `npm ci`, `astro check` and `npm run build` green on Astro 7 | NFR-02 |
+| T-027 | Re-run the full gate suite on the three routes (UNIT-01, E2E-01…04, A11Y-01, LH-01, SEO-01) and fix regressions | All gates green | NFR-01, NFR-02, NFR-07 |
+| T-028 | Clear the `npm audit` advisories (or document a residual with an owner decision) and refresh `package-lock.json` | No critical/high advisories, or a justified residual in `progress.md` | NFR-02 |
+| T-029 | Redeploy production after the upgrade and re-verify `https://www.diegopalla.com` (DevOps) | Deploy green; production checks green; `SECRET_SCAN=CLEAN`, `CONTENT_SCAN=CLEAN` | `06-test-plan.md §5` |
