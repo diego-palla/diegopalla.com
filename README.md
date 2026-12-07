@@ -69,6 +69,18 @@ The GitHub Pages preview build sets `BASE_PATH=/diegopalla.com` (the site is
 served from a subdirectory there); production serves from the domain root. Both
 cases are handled by `astro.config.mjs`.
 
+### VS Code
+
+Open the repository folder in VS Code:
+
+- **F5** → `Astro: dev server` starts the dev server and opens the browser.
+- **Terminal → Run Task** → `gates: all` runs `astro check`, the build and the
+  language guard; `astro: dev`, `astro: check`, `astro: build` and
+  `guard: language` are available individually.
+- `Python: language guard` (F5) debugs the guard against the whole tree.
+- Recommended extensions are declared in `.vscode/extensions.json` (Astro,
+  Python).
+
 ### Gates
 
 | Gate | Command |
