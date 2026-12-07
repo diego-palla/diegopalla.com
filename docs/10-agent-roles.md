@@ -72,6 +72,7 @@
 | MF-03 | QA + Implementer | Tokens, layout, responsive, dark toggle, photo |
 | MF-04 | QA + Implementer | Vitest, Playwright, axe, Lighthouse, SEO |
 | MF-05 | DevOps + QA | Production deploy + DNS runbook + production verification |
+| MF-06 | QA + Implementer (+ DevOps for the production redeploy) | Astro 7 upgrade with the full gate suite green |
 
 ## 4. File ownership (avoids conflicts)
 
