@@ -72,11 +72,13 @@ SPANISH_CHARS = re.compile(r"[áéíóúüñÁÉÍÓÚÜÑ¿¡]")
 WORD = re.compile(r"(?<![\w-])[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+")
 
 # Words that are Spanish far more often than English. Ambiguous ones that are
-# common in English ("no", "a", "e", "o", "y") are left out on purpose.
+# common in English ("no", "a", "e", "o", "y") are left out on purpose. The
+# two-letter language codes "en" and "es" are also excluded: this repository is
+# trilingual and English docs constantly cite them ("EN/ES/GL", "es.ts").
 SPANISH_WORDS = frozenset(
     [
         "al", "cada", "como", "con", "cuando", "de", "del", "desde", "donde",
-        "el", "en", "entre", "es", "esta", "estas", "este", "esto", "estos",
+        "el", "entre", "esta", "estas", "este", "esto", "estos",
         "fue", "ha", "han", "hace", "hacen", "hasta", "hay", "la", "las", "le",
         "les", "lo", "los", "mas", "más", "mientras", "muy", "ni", "otro",
         "otra", "para", "pero", "por", "porque", "puede", "deben", "debe",
@@ -122,9 +124,14 @@ def score(text: str) -> tuple[int, bool]:
 
 
 def is_flagged(text: str) -> bool:
-    """A file is flagged on accents or on enough Spanish function words."""
-    hits, accents = score(text)
-    return accents or hits >= MIN_WORDS
+    """A file is flagged on enough Spanish function words.
+
+    Accents alone do not flag a file: English docs legitimately quote
+    allowlisted proper nouns and official titles (A Coruña, Ingeniero
+    Técnico Informático). They are still reported by --report.
+    """
+    hits, _accents = score(text)
+    return hits >= MIN_WORDS
 
 
 def is_opted_out(text: str) -> bool:

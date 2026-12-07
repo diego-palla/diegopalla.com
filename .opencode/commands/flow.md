@@ -17,4 +17,4 @@ Strictly apply `docs/09-agentic-workflow.md` and `docs/10-agent-roles.md`:
 5. Verify every gate yourself, run the `public-content-audit` skill (never close an MF without `SECRET_SCAN=CLEAN` and `CONTENT_SCAN=CLEAN`) and update `docs/08-tasks.md` and `docs/progress.md` with the real state.
 6. Produce the MF report and ask for approval before continuing to the next one.
 
-Do not write application code, do not change ADRs or the spec without asking, do not commit personal data beyond the allowlist of `docs/04-content-and-data-policy.md`, do not touch the domain registrar/DNS, and do not `git push` without explicit confirmation.
+Do not write application code, do not change ADRs or the spec without asking, do not commit personal data beyond the allowlist of `docs/04-content-and-data-policy.md`, do not touch the domain registrar/DNS, and never push directly to `master`: every change lands through a pull request (the owner merges).

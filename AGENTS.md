@@ -11,6 +11,6 @@
 - Static and privacy-first by design: no backend, no database, no secrets, no SOPS, no Docker, no analytics, no cookies, no third-party requests.
 - Accessibility and performance are gates, not nice-to-haves: WCAG 2.2 AA and Lighthouse ≥ 90 in the four categories on every language route (`docs/06-test-plan.md`).
 - DNS changes at the domain registrar are executed **only by the user**, following the runbook in `docs/11-infrastructure.md`. Agents never touch the registrar or the DNS panel.
-- Local commit identity: the owner's, configured only in the local repo (never committed to the tree). Do not `git push` without explicit confirmation.
+- Local commit identity: the owner's, configured only in the local repo (never committed to the tree). Every change lands through a **pull request** (never a direct push to `master`); the owner merges.
 - The ADRs (`docs/adr/`) are frozen decisions. If a finding changes one, stop, propose the change and wait for approval.
 - MF execution is local-first. The NAS agentic runner (`agentic-runner` repository) may execute MFs later, when credits allow; nothing in this repo may depend on it.
