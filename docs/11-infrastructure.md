@@ -41,7 +41,7 @@ Notes:
 2. Registrar control panel → `diegopalla.com` → **DNS zone management** (the exact click-path lives in the owner's private notes).
 3. Delete/replace any existing `www` and `@` records (parking, forwarding to LinkedIn).
 4. Add the records from §2 (CNAME `www` + A `@`, and the TXT if GitHub requests verification — GitHub shows the exact value under Settings → Pages → Custom domain).
-5. In GitHub → Settings → Pages: custom domain `www.diegopalla.com` (the `CNAME` file already declares it), wait for "DNS check successful", then tick **Enforce HTTPS**.
+5. In GitHub → Settings → Pages: custom domain `www.diegopalla.com` (the `public/CNAME` file is added as part of this cutover), wait for "DNS check successful", then tick **Enforce HTTPS**.
 6. Verify `https://www.diegopalla.com` and `https://diegopalla.com` (apex A or redirect) in a clean browser profile; run the production verification (T-024).
 
 ## 4. Operational notes
@@ -51,3 +51,26 @@ Notes:
 - **Pages limits:** static output fits comfortably in the artifact size limits; no serverless functions are used.
 - **Rollback:** `deploy-pages.yml` deploys the last green `master` build; reverting a commit and pushing restores the previous site (with user confirmation for pushes).
 - **NAS runner (pilot from MF-01, T-025):** this repository is the first client of the multi-project `agentic-runner` (vault-manager pending point 5). Registration and a safe no-op dispatch (`confirm=false`, no push) happen in MF-01; without credits the dispatch is preflight-blocked, which is recorded as such, and MFs keep running locally. The `public-content-audit` procedure travels in the dispatch prompt or in the agent image (portability note in the skill). Nothing in this repo depends on the runner.
+
+### Agentic runner (T-025)
+
+Registration of `diego-palla/diegopalla.com` with the NAS `agentic-runner` (`diego-palla/agentic-runner`, workflow `agentic.yml`). The registration is the `.agentic-runner.json` file at the repository root, which lists the paths the agent may not modify.
+
+Prerequisites before any dispatch:
+
+- The remote repository `diego-palla/diegopalla.com` exists (T-002) and `agentic-runner` has `TARGET_PAT` with `Contents: write` and `Pull requests: write` on it.
+- An authenticated `gh` CLI (or the web UI), and credits or a subscription for the `go` profile: the model preflight fails with 401/403 without an active Go subscription or balance.
+
+Exact safe dispatch (no-op: `confirm=false` checks out the target repo and verifies the agent image, but never runs the MF nor creates a PR; never use `confirm=true` for this test):
+
+```sh
+gh workflow run agentic.yml --repo diego-palla/agentic-runner \
+  -f target_repo=diego-palla/diegopalla.com \
+  -f mf=MF-01 \
+  -f profile=go \
+  -f confirm=false
+```
+
+Equivalent web form: Actions -> Agentic Runner -> Run workflow with `target_repo=diego-palla/diegopalla.com`, `mf=MF-01`, `profile=go`, `confirm=false`.
+
+**Status (2026-12-07): pending.** The remote repository exists (`https://github.com/diego-palla/diegopalla.com`, created with `gh`) and `gh` is authenticated as `diego-palla`. Still pending: the first push, `TARGET_PAT` access to the new repository and Go credits/subscription (the preflight would fail with 401/403). The safe dispatch will be attempted after the MF-01 push; record the run URL here when it happens.

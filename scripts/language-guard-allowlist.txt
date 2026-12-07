@@ -1,0 +1,15 @@
+# Language guard exceptions (policy: docs/language.md).
+# Permanent patterns: site copy ships in Spanish, Galician and English.
+src/content/**
+src/i18n/**
+# Legacy documentation that quotes Spanish proper nouns or the language
+# glossary. Pending English migration: this list only shrinks, remove a line
+# once the file stops being flagged.
+docs/01-product-brief.md
+docs/02-specification.md
+docs/03-architecture.md
+docs/04-content-and-data-policy.md
+docs/05-information-architecture.md
+docs/08-tasks.md
+docs/language.md
+docs/progress.md

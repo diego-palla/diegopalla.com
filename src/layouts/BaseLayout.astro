@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = title } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <footer>
+      <p>© {year} Diego Palla. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

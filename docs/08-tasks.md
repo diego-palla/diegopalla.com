@@ -10,7 +10,7 @@
 | T-002 | Create the public GitHub repository `diego-palla/diegopalla.com` and push (with explicit user confirmation) | Repository URL reachable; branch `master` | — |
 | T-003 | Astro 5 + TypeScript minimal project: `output: 'static'`, strict TS, empty landing placeholder | `npm ci && npm run build` green; `dist/` produced | BUILD-01 |
 | T-004 | CI workflow `ci.yml` on `ubuntu-latest` + Node 22: `npm ci`, `astro check`, build, language guard | First CI run green | BUILD-01, LANG-01 |
-| T-005 | Pages skeleton: `public/CNAME` (`www.diegopalla.com`) + `deploy-pages.yml` publishing the preview at `diego-palla.github.io/diegopalla.com` | Preview URL serves the placeholder | — |
+| T-005 | Pages skeleton: `deploy-pages.yml` publishing the preview at `diego-palla.github.io/diegopalla.com` (the `public/CNAME` custom domain is deferred to MF-05 so the preview is not redirected) | Preview URL serves the placeholder | — |
 | T-006 | `LICENSE` (MIT) + content copyright notice in README and site footer | Files present and referenced | — |
 | T-007 | Port `scripts/language_guard.py` with `language-guard-allowlist.txt` (`src/content/**`, `src/i18n/**`) | `--check` green on the tree | LANG-01, NFR-08 |
 | T-008 | README "Local development" section: `npm ci`, `npm run dev`, `npm run build`, `astro check`, gates list | Relative links verified | — |
@@ -48,6 +48,6 @@
 
 | ID | Task | Acceptance criterion | Trace |
 | --- | --- | --- | --- |
-| T-022 | Production Pages deployment from `master` via Actions | `diego-palla.github.io/diegopalla.com` serves the final site | — |
+| T-022 | Production Pages deployment from `master` via Actions, adding `public/CNAME` (`www.diegopalla.com`) at the cutover | Pages site configured with the custom domain | — |
 | T-023 | Owner-executed DNS runbook at the registrar (CNAME `www`, apex A records or forward, TXT verification if requested, Enforce HTTPS) — documented in `11-infrastructure.md`, never executed by agents | `www.diegopalla.com` resolves over HTTPS | — |
 | T-024 | Production verification: all gates re-run against `https://www.diegopalla.com`; final MF report | All gates green in production; `SECRET_SCAN=CLEAN`, `CONTENT_SCAN=CLEAN` | `06-test-plan.md §5` |

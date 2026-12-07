@@ -55,5 +55,35 @@ Public personal website of Diego Manuel Palla Nogueira: a static, trilingual hub
 
 ## Local development
 
-Documented and wired in MF-01 (task T-008): `npm ci`, `npm run dev`, `npm run build`,
-`astro check` and the full gate list with examples.
+Requirements: Node 22 (ADR-001) and npm.
+
+```bash
+npm ci           # install the exact dependency tree from package-lock.json
+npm run dev      # dev server at http://localhost:4321
+npm run check    # astro check (TypeScript strict)
+npm run build    # static production build into dist/
+npm run preview  # serve the built site locally
+```
+
+The GitHub Pages preview build sets `BASE_PATH=/diegopalla.com` (the site is
+served from a subdirectory there); production serves from the domain root. Both
+cases are handled by `astro.config.mjs`.
+
+### Gates
+
+| Gate | Command |
+| --- | --- |
+| BUILD-01 | `npm run check && npm run build` |
+| LANG-01 | `git add -A && python scripts/language_guard.py --check` |
+| CONTENT-01 | `public-content-audit` skill (secret + personal-data scan) |
+
+The language guard reads `git ls-files`, so new files must be staged
+(`git add -A`) before `--check`. See [`docs/06-test-plan.md`](docs/06-test-plan.md)
+for the full gate list and [`docs/language.md`](docs/language.md) for the
+language policy.
+
+## License
+
+- **Code:** MIT, © 2026 Diego Palla (see [`LICENSE`](LICENSE)).
+- **Site content** (copy, translations and images): © 2026 Diego Palla, all
+  rights reserved. Do not reuse without permission.

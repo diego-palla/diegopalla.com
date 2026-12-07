@@ -1,0 +1,3 @@
+{
+  "protected_paths": ["AGENTS.md", ".opencode", ".github", ".sops.yaml", "secrets.prod.yaml"]
+}

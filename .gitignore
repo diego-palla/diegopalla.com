@@ -19,3 +19,6 @@ Thumbs.db
 coverage/
 playwright-report/
 test-results/
+# python
+__pycache__/
+*.pyc

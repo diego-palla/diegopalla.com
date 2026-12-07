@@ -1,0 +1,49 @@
+# CI gates for diegopalla.com (MF-01, T-004).
+# Mirrors docs/06-test-plan.md §2: BUILD-01 (astro check + build) and LANG-01 (language guard).
+# No secrets: this repository is public and static (ADR-002, ADR-004).
+
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: Build and language gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Astro check
+        run: npx astro check
+
+      - name: Build
+        run: npm run build
+
+      - name: Language guard
+        run: python scripts/language_guard.py --check
