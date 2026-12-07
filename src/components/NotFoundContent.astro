@@ -1,0 +1,23 @@
+---
+import { dictionaries, type Language } from '../i18n';
+import { localizedPath } from '../i18n/routes';
+
+/**
+ * Localized "not found" body (FR-06). The root page is English; the Spanish
+ * and Galician versions live at `/es/404/` and `/gl/404/` because GitHub
+ * Pages serves the root `404.html` for every unknown path (static hosting
+ * note accepted by the orchestrator).
+ */
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const dict = dictionaries[lang];
+---
+
+<div class="not-found">
+  <h1>{dict.notFound.title}</h1>
+  <p>{dict.notFound.message}</p>
+  <p><a href={localizedPath(lang)}>{dict.notFound.home}</a></p>
+</div>

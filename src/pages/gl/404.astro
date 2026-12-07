@@ -1,0 +1,11 @@
+---
+import NotFoundContent from '../../components/NotFoundContent.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { dictionaries } from '../../i18n';
+
+const dict = dictionaries.gl;
+---
+
+<BaseLayout lang="gl" title={dict.notFound.pageTitle} description={dict.site.description}>
+  <NotFoundContent lang="gl" />
+</BaseLayout>

@@ -1,0 +1,15 @@
+[
+  { "id": "plain-concepts-2023-11", "role": "Engineering Manager", "org": "Plain Concepts", "start": "2023-11", "location": "A Coruña" },
+  { "id": "plain-concepts-2021-07", "role": "Software Development Engineer", "org": "Plain Concepts", "start": "2021-07", "location": "A Coruña", "note": "SDE track" },
+  { "id": "tokiota-2018-06", "role": "Development & Cloud Architect", "org": "TOKIOTA", "start": "2018-06", "end": "2021-07", "location": "A Coruña" },
+  { "id": "softtek-2017-09", "role": "Team Leader", "org": "Softtek", "start": "2017-09", "end": "2018-05", "location": "A Coruña" },
+  { "id": "softtek-2015-10", "role": "Project Manager — Inditex (warehousing maintenance, IMMS)", "org": "Softtek", "start": "2015-10", "end": "2017-09", "location": "Arteixo" },
+  { "id": "softtek-2015-03", "role": "Project Leader (.NET, SCRUM, TeamCity, Octopus, JIRA)", "org": "Softtek", "start": "2015-03", "end": "2015-09", "location": "A Coruña" },
+  { "id": "softtek-2014-11", "role": "Software Engineer", "org": "Softtek", "start": "2014-11", "end": "2015-03", "location": "A Coruña" },
+  { "id": "aracnosoft-2014-04", "role": "Software Engineer", "org": "AracnoSoft", "start": "2014-04", "end": "2014-11", "location": "A Coruña" },
+  { "id": "sawadeesoft-2013-03", "role": "Software Engineer", "org": "SawadeeSoft Limited", "start": "2013-03", "end": "2014-02", "location": "Dublin" },
+  { "id": "mn-program-2012-02", "role": "IT Analyst — Project Programmer (mobility + web integration)", "org": "MN program Software de gestión", "start": "2012-02", "end": "2013-02", "location": "A Coruña" },
+  { "id": "nextgal-2008-10", "role": "Team Leader", "org": "Nextgal Soluciones Informáticas", "start": "2008-10", "end": "2012-02", "location": "A Coruña" },
+  { "id": "liteyca-2007-07", "role": "Software Developer", "org": "Liteyca", "start": "2007-07", "end": "2008-10", "location": "A Coruña" },
+  { "id": "pc-bis-2005-08", "role": "Computer Technician", "org": "PC-Bis", "start": "2005-08", "end": "2006-02", "location": "A Coruña" }
+]
