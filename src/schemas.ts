@@ -54,7 +54,6 @@ export const projectEntrySchema = z.object({
   description: z.string().min(1),
   tech: z.array(z.string().min(1)),
   url: z
-    .string()
     .url()
     .regex(/^https:\/\//, 'Project links must be absolute HTTPS URLs.')
     .optional(),

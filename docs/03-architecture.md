@@ -29,7 +29,7 @@ flowchart LR
 
 | Layer | Choice | Notes |
 | --- | --- | --- |
-| Framework | Astro 5, `output: 'static'` | Zero-JS baseline; islands only where justified (ADR-001) |
+| Framework | Astro 7, `output: 'static'` | Zero-JS baseline; islands only where justified (ADR-001) |
 | Language | TypeScript (strict) | `astro check` is a gate |
 | Content | Astro content collections (zod schemas) | Copy as Markdown/TS, owner-editable |
 | i18n | Route-based: EN at `/` (default, unprefixed), ES at `/es/`, GL at `/gl/` | `hreflang` + `x-default`; dictionaries in `src/i18n/` (ADR-003) |
