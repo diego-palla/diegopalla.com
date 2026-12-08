@@ -39,6 +39,8 @@ jobs:
 
       - name: Build and audit the local preview
         if: inputs.base_url == ''
+        env:
+          LH_OUTPUT_PATH: ${{ runner.temp }}/lighthouse-report.json
         run: |
           set -euo pipefail
           npm run build
@@ -51,4 +53,16 @@ jobs:
 
       - name: Audit a deployed URL
         if: inputs.base_url != ''
+        env:
+          LH_OUTPUT_PATH: ${{ runner.temp }}/lighthouse-report.json
         run: node scripts/lighthouse-gate.mjs "${{ inputs.base_url }}"
+
+      # The scores are also in the run's step summary; the JSON record stays
+      # downloadable from the run page.
+      - name: Upload the Lighthouse record
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
+          path: ${{ runner.temp }}/lighthouse-report.json
+          if-no-files-found: warn

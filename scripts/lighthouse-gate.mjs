@@ -24,7 +24,7 @@
  */
 
 import { execFile } from 'node:child_process';
-import { writeFile } from 'node:fs/promises';
+import { appendFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -103,9 +103,28 @@ for (const { url, scores } of results) {
 }
 
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-const recordPath = join(tmpdir(), `lighthouse-${stamp}.json`);
+const recordPath = process.env.LH_OUTPUT_PATH ?? join(tmpdir(), `lighthouse-${stamp}.json`);
 await writeFile(recordPath, JSON.stringify(results, null, 2));
 console.log(`\nScores also written to ${recordPath}`);
+
+// GitHub Actions renders the step summary on the run page: publish the same
+// table there so the result is visible without opening the job logs.
+const summary = [
+  `## LH-01 ${failed ? 'FAILED' : 'PASSED'} (budget: every score >= ${BUDGET})`,
+  '',
+  `Lighthouse ${LIGHTHOUSE_VERSION} against ${origin}`,
+  '',
+  '| Route | Performance | Accessibility | Best practices | SEO |',
+  '| --- | --- | --- | --- | --- |',
+  ...results.map(
+    ({ url, scores }) =>
+      `| \`${url.replace(origin, '') || '/'}\` | ${scores.performance} | ${scores.accessibility} | ${scores['best-practices']} | ${scores.seo} |`,
+  ),
+  '',
+].join('\n');
+if (process.env.GITHUB_STEP_SUMMARY) {
+  await appendFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
+}
 
 if (failed) {
   console.error(`\nLH-01 FAILED: at least one category is below ${BUDGET} on a route.`);
