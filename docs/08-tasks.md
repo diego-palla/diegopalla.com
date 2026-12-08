@@ -83,11 +83,15 @@
 | T-028 | Clear the `npm audit` advisories (or document a residual with an owner decision) and refresh `package-lock.json` | No critical/high advisories, or a justified residual in `progress.md` | NFR-02 |
 | T-029 | Redeploy production after the upgrade and re-verify `https://www.diegopalla.com` (DevOps) | Deploy green; production checks green; `SECRET_SCAN=CLEAN`, `CONTENT_SCAN=CLEAN` | `06-test-plan.md §5` |
 
-## MF-07 — Design polish: palette
+## MF-07 — Design polish: palette, layout and sections
 
 | ID | Task | Acceptance criterion | Trace |
 | --- | --- | --- | --- |
 | T-030 | Palette proposal: a full scale built from the current Atlantic green, with both models documented — (a) mixing green with a purple and a lavender as accents, or (b) separate selectable themes (green / purple-lavender). Contrast ratios per token. | Owner approves the palette and the model (before dispatch or at the PR review); ADR-005 amended if the frozen direction changes | FR-08, NFR-01 |
 | T-031 | Apply the palette to `src/styles/tokens.css` (light + dark), keeping AA contrast in both themes and no flash on load | BUILD-01 green; contrast checks pass | FR-08, NFR-01 |
 | T-032 | If separate themes win: theme selector beyond light/dark with persistence, `aria-current`, no-JS fallback and E2E coverage. If mixed accents win: assign accent roles and skip the selector. | E2E green for every theme; axe 0 violations | FR-08, NFR-03 |
-| T-033 | Visual verification and owner sign-off: screenshots per theme and route, Lighthouse and axe re-run, decision recorded in `progress.md` | All gates green; owner accepts the look | NFR-02 |
+| T-033 | Layout width and section differentiation: widen the main container (it feels narrow) while keeping every breakpoint responsive; give each section a differentiated background; compress the non-recent experience entries (only the last three stay prominent); split the projects into the recent ones and a compact "more projects" section. | No horizontal scroll at 320-1440 px; per-section visual review; E2E green | FR-04, FR-08 |
+| T-034 | Navigation and contact: an in-page menu that reaches every section (accessible, keyboard, `aria-current`, responsive) and a floating contact menu with the contact links that makes sense (dismissible, no overlap). | Keyboard and axe green; anchors preserved | FR-02, FR-05 |
+| T-035 | New content sections: skills / architectures / methodology / patterns (at least the owner's list: AI, SDD, DDD, Cloud, DevOps, Delivery, Expectation Management, Communication, Budget Management, Product Ownership, Business Context, Continuous Improvement, Agile, SCRUM, Lean, Feedback Culture, Clean Code, SOLID, YAGNI, Innovation) with diagrams and images consistent with the site style, plus a hobbies section. All copy in the three languages, only allowlisted facts (the owner provides the hobbies copy). | Owner reviews the copy; CONTENT-01 clean; axe/E2E green | FR-01, FR-03 |
+| T-036 | Copy refinements: keep "Engineering Manager" in Spanish and Galician (do not translate it to "Responsable de Ingeniería" / "Responsable de Enxeñaría"); the short description drops ".NET architect" and mentions "SW & AI" somewhere. | Owner approves the copy in the three languages | FR-03 |
+| T-037 | Visual verification and owner sign-off: screenshots per theme and route, Lighthouse and axe re-run, decisions recorded in `progress.md`. | All gates green; owner accepts the look | NFR-02 |

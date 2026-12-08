@@ -32,7 +32,7 @@ in `progress.md`).
 | MF-04 | Quality gates | Playwright + axe + Lighthouse + SEO fully wired and green on the preview | UNIT-01, E2E-01…04, A11Y-01, LH-01, SEO-01, CONTENT-01 |
 | MF-05 | Deploy and DNS | Production Pages deployment, owner-executed DNS runbook, Enforce HTTPS, verification against production | All gates against production, CONTENT-01 |
 | MF-06 | Astro 7 upgrade | Astro 7 installed, audit clean, full gate suite green, production redeployed | BUILD-01, UNIT-01, E2E-01…04, A11Y-01, LH-01, SEO-01, CONTENT-01 |
-| MF-07 | Design polish: palette | Owner-approved palette built on the Atlantic green (or split into selectable themes), tokens updated, contrast and visual gates green | BUILD-01, E2E, A11Y-01, LH-01, CONTENT-01 |
+| MF-07 | Design polish: palette, layout and sections | Owner-approved palette, wider responsive layout, differentiated sections, in-page navigation + floating contact menu, skills/hobbies sections, copy refinements; contrast and visual gates green | BUILD-01, E2E, A11Y-01, LH-01, CONTENT-01 |
 
 ### Phase 2 — Backlog (each requires spec change + approval, ADR when it alters frozen decisions)
 
@@ -62,7 +62,7 @@ flowchart LR
 | MF-04 | 5 | M |
 | MF-05 | 3 | S |
 | MF-06 | 4 | M |
-| MF-07 | 4 | M |
+| MF-07 | 8 | L |
 
 ## 5. Progress rules for the agent
 
