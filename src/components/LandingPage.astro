@@ -1,14 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, getEntry, render } from 'astro:content';
+import profilePhoto from '../assets/diego-palla-profile.jpg';
 import { dictionaries, type Language } from '../i18n';
 import { LINKS } from '../i18n/links';
 
 /**
  * Landing body shared by the three localized routes (FR-01, FR-03, FR-04,
- * FR-05). All copy comes from the content collections and the dictionary of
- * the requested language: no user-facing literal lives in this component
- * (NFR-07).
+ * FR-05, FR-09). All copy comes from the content collections and the
+ * dictionary of the requested language: no user-facing literal lives in this
+ * component (NFR-07). The profile photo is optimized by the astro:assets
+ * pipeline (480 px, lazy, async decode) and its alt text is localized.
  */
+
 interface Props {
   lang: Language;
 }
@@ -47,8 +51,20 @@ const contactLinks = [
 ---
 
 <div class="hero">
-  <h1>{dict.hero.title}</h1>
-  <p>{dict.hero.tagline}</p>
+  <div class="hero-copy">
+    <h1>{dict.hero.title}</h1>
+    <p>{dict.hero.tagline}</p>
+  </div>
+  <Image
+    src={profilePhoto}
+    alt={dict.hero.photoAlt}
+    class="profile-photo"
+    width={480}
+    height={480}
+    quality={82}
+    loading="lazy"
+    decoding="async"
+  />
 </div>
 
 <section id="about">
@@ -81,7 +97,7 @@ const contactLinks = [
   <h2>{dict.sections.projects}</h2>
   {
     projectCards.map((project) => (
-      <article class="project-card">
+      <article class:list={['project-card', { 'project-card--featured': project.data.featured }]}>
         <h3>{project.data.title}</h3>
         {project.data.url && (
           <p class="project-link">

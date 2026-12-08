@@ -26,6 +26,13 @@ export const en = {
   hero: {
     title: 'Diego Palla',
     tagline: 'Engineering manager and .NET architect based in A Coruña, Galicia.',
+    photoAlt: 'Portrait photo of Diego Palla',
+  },
+  theme: {
+    toggleLabelDark: 'Toggle dark theme',
+    toggleLabelLight: 'Toggle light theme',
+    dark: 'Dark',
+    light: 'Light',
   },
   sections: {
     about: 'About',
