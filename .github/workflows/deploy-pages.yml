@@ -1,6 +1,6 @@
-# GitHub Pages deployment for diegopalla.com (MF-01 skeleton, T-005).
-# MF-01 publishes the preview only at https://diego-palla.github.io/diegopalla.com/ with BASE_PATH.
-# The production custom-domain deployment (www.diegopalla.com, public/CNAME + DNS) is completed in MF-05 (T-022/T-023).
+# GitHub Pages deployment for diegopalla.com (MF-01 skeleton, T-005; production cutover in MF-05, T-022).
+# Production is served at https://www.diegopalla.com: public/CNAME declares the custom domain and
+# the build runs at the domain root (no BASE_PATH).
 # Only site-affecting paths trigger a redeploy: docs-only or ADR-only pushes do not rebuild the site.
 
 name: Deploy to GitHub Pages
@@ -43,9 +43,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build (preview base path)
-        env:
-          BASE_PATH: /diegopalla.com
+      - name: Build (production, domain root)
         run: npm run build
 
       - name: Configure Pages
