@@ -55,12 +55,13 @@ MF-xx — <name>
 | MF-04 | Quality gates | T-017…T-021 | Vitest, Playwright, axe, Lighthouse, SEO | UNIT-01, E2E, A11Y-01, LH-01, SEO-01, CONTENT-01 |
 | MF-05 | Deploy and DNS | T-022…T-024 | Production site + domain cutover | All gates against production, CONTENT-01 |
 | MF-06 | Astro 7 upgrade | T-026…T-029 | Astro 7 with the full gate suite green again and production redeployed | BUILD-01, UNIT-01, E2E, A11Y-01, LH-01, SEO-01, CONTENT-01 |
+| MF-07 | Design polish: palette | T-030…T-033 | Owner-approved palette (green or separate themes), tokens updated, contrast and visual gates green | BUILD-01, E2E, A11Y-01, LH-01, CONTENT-01 |
 
 ## 6. Micro-phase dependencies
 
 ```mermaid
 flowchart LR
-  MF01 --> MF02 --> MF03 --> MF04 --> MF05 --> MF06
+  MF01 --> MF02 --> MF03 --> MF04 --> MF05 --> MF06 --> MF07
 ```
 
 MF-03 and MF-04 may swap order **only** with explicit user approval (see
