@@ -1,4 +1,5 @@
 ---
+import '../styles/tokens.css';
 import '../styles/base.css';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { dictionaries, type Language } from '../i18n';
@@ -6,9 +7,10 @@ import { LINKS } from '../i18n/links';
 import { LANGUAGE_ROUTES, localizedPath } from '../i18n/routes';
 
 /**
- * Shared page shell for every route: `<html lang>`, SEO head, header with
- * the identity and the language switcher, `<main>` slot and footer. All
- * user-facing copy comes from the dictionary of the page language (NFR-07).
+ * Shared page shell for every route: `<html lang>`, SEO head, the no-flash
+ * theme bootstrap, header with the identity, the language switcher and the
+ * theme toggle, `<main>` slot and footer. All user-facing copy comes from the
+ * dictionary of the page language (NFR-07).
  */
 interface Props {
   /** Page language: drives `<html lang>`, header and footer copy. */
@@ -61,6 +63,28 @@ const copyright = dict.footer.copyright.replace('{year}', String(new Date().getF
       )
     }
     <script is:inline>
+      // Theme no-flash bootstrap (FR-08, ADR-001): runs synchronously in the
+      // head, before first paint. A stored choice wins over the media query;
+      // without JavaScript no data-theme exists and the pure-CSS
+      // prefers-color-scheme fallback in tokens.css decides (NFR-03).
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'dark' || stored === 'light') {
+            theme = stored;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (error) {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <script is:inline>
       // Progressive enhancement (ADR-003): keep the current anchor when the
       // visitor switches language. Without JavaScript the switcher links
       // still navigate to the plain localized routes (NFR-03).
@@ -79,7 +103,22 @@ const copyright = dict.footer.copyright.replace('{year}', String(new Date().getF
         <a class="identity-link" href={localizedPath(lang)}>{dict.header.name}</a>
         <p class="identity-role">{dict.header.role}</p>
       </div>
-      <LanguageSwitcher lang={lang} />
+      <div class="header-actions">
+        <LanguageSwitcher lang={lang} />
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle=""
+          data-theme-dark={dict.theme.dark}
+          data-theme-light={dict.theme.light}
+          data-label-dark={dict.theme.toggleLabelDark}
+          data-label-light={dict.theme.toggleLabelLight}
+          aria-label={dict.theme.toggleLabelDark}
+          aria-pressed="false"
+        >
+          {dict.theme.dark}
+        </button>
+      </div>
     </header>
     <main id="main">
       <slot />
@@ -89,5 +128,48 @@ const copyright = dict.footer.copyright.replace('{year}', String(new Date().getF
       <p>{dict.footer.license}</p>
       <p><a href={LINKS.sourceRepository}>{dict.footer.source}</a></p>
     </footer>
+    <script is:inline>
+      // Theme toggle island (FR-08, ADR-001): the only interactive script on
+      // the site — no framework, no bundle. It syncs the rendered button
+      // with the theme the head script resolved and flips + persists the
+      // choice in localStorage on click. The visible word AND the accessible
+      // name both describe the theme a click would switch TO, and the name
+      // contains the visible word (WCAG 2.5.3, Label in Name). All
+      // localized strings arrive via data attributes so this script stays
+      // language-independent (NFR-07).
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector('[data-theme-toggle]');
+        if (!toggle) return;
+        var labels = {
+          dark: {
+            visible: toggle.getAttribute('data-theme-dark'),
+            name: toggle.getAttribute('data-label-dark'),
+          },
+          light: {
+            visible: toggle.getAttribute('data-theme-light'),
+            name: toggle.getAttribute('data-label-light'),
+          },
+        };
+        function sync() {
+          var dark = root.getAttribute('data-theme') === 'dark';
+          var target = dark ? labels.light : labels.dark;
+          toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          toggle.setAttribute('aria-label', target.name);
+          toggle.textContent = target.visible;
+        }
+        sync();
+        toggle.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (error) {
+            /* persistence is best-effort; the theme still flips */
+          }
+          sync();
+        });
+      })();
+    </script>
   </body>
 </html>

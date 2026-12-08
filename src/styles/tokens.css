@@ -1,0 +1,85 @@
+/*
+ * Design tokens — "Atlantic minimal" (ADR-005, T-014).
+ *
+ * Light theme on `:root`; dark theme in TWO places that must stay in sync
+ * (the unit test `tokens.test.ts` enforces the sync):
+ *   1. `:root[data-theme="dark"]` — set by the inline no-flash script and the
+ *      toggle island when JavaScript is available;
+ *   2. `@media (prefers-color-scheme: dark) { :root:not([data-theme]) }` —
+ *      the pure-CSS fallback for JavaScript-disabled visitors (NFR-03).
+ *
+ * Every text/muted/accent token reaches >= 4.5:1 against BOTH background
+ * tokens in BOTH themes (WCAG 2.2 AA, 1.4.3; NFR-01). The accent is the single
+ * Atlantic blue-green family required by ADR-005. All colors are opaque hex:
+ * the contrast helper of the E2E suite needs an opaque bottom layer.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Color tokens — light theme */
+  --color-bg: #faf9f7; /* warm off-white page */
+  --color-surface: #ffffff; /* cards and raised blocks */
+  --color-text: #223038; /* deep slate ink */
+  --color-text-muted: #4f6068; /* secondary text, still AA */
+  --color-accent: #0e6e68; /* deep Atlantic teal */
+  --color-border: #e3e0d8; /* hairline separators (decorative) */
+
+  /* Type scale — fluid between 20rem and 80rem viewports (system sans, NFR-04) */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-size-sm: clamp(0.85rem, 0.83rem + 0.1vw, 0.92rem);
+  --font-size-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --font-size-md: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --font-size-lg: clamp(1.45rem, 1.32rem + 0.65vw, 1.8rem);
+  --font-size-xl: clamp(2.1rem, 1.6rem + 2.4vw, 3.2rem);
+  --line-height-body: 1.65;
+  --line-height-heading: 1.2;
+
+  /* Spacing scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+
+  /* Radii */
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 52rem;
+  --container-padding: clamp(1.25rem, 5vw, 2rem);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Color tokens — dark theme (keep in sync with the media fallback below) */
+  --color-bg: #10181c; /* deep Atlantic ink */
+  --color-surface: #182329;
+  --color-text: #e8edee;
+  --color-text-muted: #a4b6bd;
+  --color-accent: #62d6c9; /* Atlantic aqua */
+  --color-border: #2a3a41;
+}
+
+/* Zero-JS fallback (FR-08): without the inline script no data-theme exists,
+ * so the media query alone decides the theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    /* Same values as :root[data-theme="dark"] above (unit-checked). */
+    --color-bg: #10181c;
+    --color-surface: #182329;
+    --color-text: #e8edee;
+    --color-text-muted: #a4b6bd;
+    --color-accent: #62d6c9;
+    --color-border: #2a3a41;
+  }
+}

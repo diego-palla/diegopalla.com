@@ -24,6 +24,13 @@ export const gl: Dictionary = {
   hero: {
     title: 'Diego Palla',
     tagline: 'Responsable de enxeñaría e arquitecto .NET con base en A Coruña, Galicia.',
+    photoAlt: 'Retrato fotográfico de Diego Palla',
+  },
+  theme: {
+    toggleLabelDark: 'Cambiar ao tema escuro',
+    toggleLabelLight: 'Cambiar ao tema claro',
+    dark: 'Escuro',
+    light: 'Claro',
   },
   sections: {
     about: 'Sobre min',

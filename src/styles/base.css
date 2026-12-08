@@ -1,9 +1,12 @@
 /*
- * Minimal legibility styles for MF-02 (T-012).
- * Design tokens, light/dark themes and the profile photo arrive in MF-03;
- * this file only guarantees readable default typography, sane spacing and a
- * visible focus ring (WCAG 2.2 AA subset of docs/06-test-plan.md §3).
- * No external fonts or requests (NFR-04).
+ * Element and component styles for "Atlantic minimal" (ADR-005, T-015).
+ *
+ * All values come from the token layer in `tokens.css` (colors, type, spacing,
+ * radii): a re-skin is a token change, never a rewrite here. The layout is
+ * light-first with generous whitespace; system fonts only, no external
+ * requests of any kind (NFR-04); no animations (reduced motion is honored by
+ * design, docs/06-test-plan.md §3). Interactive targets render >= 24x24 px
+ * (WCAG 2.2 AA, 2.5.8) and focus is always visible (2.4.7).
  */
 
 * {
@@ -12,15 +15,33 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  line-height: 1.6;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+  overflow-wrap: break-word;
 }
 
-a:focus-visible {
-  outline: 3px solid currentColor;
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-heading);
+  text-wrap: balance;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 
+/* --- Skip link (2.4.1): off-canvas until focused, then in flow at the top. */
 .skip-link {
   position: absolute;
   left: -100vw;
@@ -28,113 +49,313 @@ a:focus-visible {
 
 .skip-link:focus {
   position: static;
+  display: inline-block;
+  padding: var(--space-2xs) var(--space-s);
+  background: var(--color-surface);
+  border-radius: var(--radius-s);
+  text-decoration: none;
 }
+
+/* --- Page containers ----------------------------------------------- */
 
 header,
 main,
 footer {
-  max-width: 46rem;
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: var(--container-padding);
 }
+
+/* --- Header --------------------------------------------------------- */
 
 header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-block: 1rem;
+  gap: var(--space-2xs) var(--space-m);
+  padding-block: var(--space-m);
+  border-block-end: 1px solid var(--color-border);
 }
 
 .identity {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.5rem;
-}
-
-.identity p {
-  margin: 0;
+  gap: var(--space-3xs) var(--space-s);
 }
 
 .identity-link {
+  color: var(--color-text);
   font-weight: 700;
+  text-decoration: none;
+}
+
+.identity-link:hover {
+  text-decoration: underline;
+}
+
+.identity-role,
+.identity p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-s);
 }
 
 .language-switcher {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
 }
+
+.language-switcher a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-inline: var(--space-3xs);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.language-switcher a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.language-switcher a[aria-current='page'] {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Theme toggle (FR-08): the only interactive island (ADR-001). The accent
+ * border marks the control boundary (>= 3:1 in both themes, 1.4.11). */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: var(--space-3xs) var(--space-s);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--color-surface);
+}
+
+/* --- Main ------------------------------------------------------------ */
 
 main {
-  padding-block: 0 2.5rem;
+  padding-block: 0 var(--space-2xl);
 }
 
-.hero p,
-.timeline p,
-.project-card p,
-.contact-list {
-  margin: 0;
-}
-
+/* Hero: copy plus the profile photo (FR-09); wraps below ~30rem viewports. */
 .hero {
-  margin-block: 2rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m) var(--space-xl);
+  margin-block: var(--space-xl);
+}
+
+.hero-copy {
+  flex: 1 1 22rem;
+  min-width: 0;
 }
 
 .hero h1 {
-  margin: 0;
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--font-size-xl);
 }
 
+.hero p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+
+.profile-photo {
+  flex: 0 0 auto;
+  width: clamp(7rem, 30vw, 11rem);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-accent);
+}
+
+/* Sections: generous rhythm, accent-free headings with a hairline rule. */
 section {
-  margin-block: 2.5rem;
+  margin-block: var(--space-xl);
 }
 
 section h2 {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-m);
+  padding-block-end: var(--space-2xs);
+  border-block-end: 1px solid var(--color-border);
+  font-size: var(--font-size-lg);
 }
 
+#about p {
+  max-width: 70ch;
+}
+
+/* Timeline: hairline rule with accent dots; one entry per role. */
 .timeline {
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0;
+  list-style: none;
+  border-inline-start: 2px solid var(--color-border);
 }
 
-.timeline li {
-  margin-bottom: 1.25rem;
+.timeline > li {
+  position: relative;
+  margin-block-end: var(--space-l);
+  padding-inline-start: var(--space-m);
 }
 
-.timeline h3,
-.project-card h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1.05rem;
+.timeline > li:last-child {
+  margin-block-end: 0;
+}
+
+.timeline > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -0.36rem;
+  block-size: 0.85rem;
+  inline-size: 0.85rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-bg);
+}
+
+.timeline h3 {
+  margin: 0 0 var(--space-3xs);
+  font-size: var(--font-size-md);
+}
+
+.entry-org {
+  margin: 0;
+  font-weight: 600;
+}
+
+.entry-period,
+.entry-location,
+.entry-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.entry-note {
+  margin-block-start: var(--space-3xs);
+}
+
+/* Projects: responsive card grid that collapses to one column on phones. */
+#projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-m);
+  align-items: start;
+}
+
+#projects h2 {
+  grid-column: 1 / -1;
 }
 
 .project-card {
-  margin-bottom: 1.75rem;
+  margin: 0;
+  padding: var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+}
+
+.project-card--featured {
+  border-color: var(--color-accent);
+}
+
+.project-card h3 {
+  margin: 0 0 var(--space-3xs);
+  font-size: var(--font-size-md);
+}
+
+.project-card p {
+  margin: 0 0 var(--space-2xs);
 }
 
 .project-link {
-  margin-block: 0.25rem;
+  margin: 0 0 var(--space-2xs);
 }
 
 .tech-list {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs);
+  margin: var(--space-2xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-list li {
+  padding: 0.1rem 0.55rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+/* Contact: inline chips of external links (FR-05). */
+#contact p {
+  max-width: 70ch;
 }
 
 .contact-list {
-  padding-left: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.not-found h1 {
-  margin: 2rem 0 0.5rem;
-}
+/* --- Footer ---------------------------------------------------------- */
 
 footer {
-  border-top: 1px solid #c8c8c8;
-  padding-block: 1rem 2rem;
+  padding-block: var(--space-m) var(--space-xl);
+  border-block-start: 1px solid var(--color-border);
 }
 
 footer p {
-  margin: 0.25rem 0;
+  margin: var(--space-3xs) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* --- 404 -------------------------------------------------------------- */
+
+.not-found {
+  margin-block: var(--space-2xl);
+}
+
+.not-found h1 {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--font-size-xl);
+}
+
+.not-found p {
+  margin: 0 0 var(--space-s);
+  max-width: 60ch;
 }

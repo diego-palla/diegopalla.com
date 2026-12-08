@@ -42,6 +42,12 @@
 | T-015 | Layout: header/footer, sections, timeline and project cards, responsive breakpoints | E2E-01; manual responsive check recorded | FR-01, FR-04 |
 | T-016 | Profile photo: copy from staging, optimize (≤ 100 KB), localized descriptive `alt`, lazy-load | E2E-01, LH-01 | FR-09 |
 
+**Status (2026-12-08, executed and green; owner review items ride with the closure PR):**
+
+- [x] T-014 — `src/styles/tokens.css` (light on `:root`, dark on `:root[data-theme="dark"]` + the `:root:not([data-theme])` `prefers-color-scheme` fallback, `color-scheme` per theme); no-flash inline head script; header toggle button + inline island (`aria-pressed`, `localStorage["theme"]`); 12 unit tests in `src/styles/tokens.test.ts` guard the token contract (AA pairs in both themes, dark-block sync, fluid type scale). QA's `design.spec.ts` verifies theme behavior × 2 schemes, no-JS fallback, localization, and **114 contrast measurements** (6 route×theme combos × 19 targets, min 5.79:1). WCAG 2.5.3 (Label in Name) defect found in QA's verification and fixed inside the MF: state-dependent accessible names (`theme.toggleLabelDark/Light`) containing the visible word, regression-guarded in the spec.
+- [x] T-015 — `src/styles/base.css` restyled on the tokens (header, hero, timeline with accent markers, responsive `auto-fill` project grid, contact, footer, 404, skip link, `:focus-visible`); every pinned selector preserved (48 pre-existing E2E tests unchanged and green); 24×24 px targets and no horizontal overflow at 375 px and 640 px @2× (200 % zoom simulation) machine-verified; keyboard pass scripted by QA (11/11). Visual decisions riding with the closure PR: the `project-card--featured` accent border and overall design taste.
+- [x] T-016 — the owner's staged photo does not exist in the run sandbox (non-interactive decision, recorded in `progress.md`): an abstract Atlantic placeholder (no human likeness, no embedded text; JPEG segments verified clean) is committed at `src/assets/diego-palla-profile.jpg` so the whole pipeline is verifiable; the owner swaps the real photo in at PR review — same path, no code change (`src/assets/README.md` documents it). Rendered via `astro:assets` `<Image>` (480 px, lazy, async decode, localized `hero.photoAlt`); emitted `diego-palla-profile.*.webp` = 3,158 bytes ≤ 100 KB; `BASE_PATH=/diegopalla.com` probe: asset URL correctly prefixed, canonical unchanged.
+
 ## MF-04 — Quality gates
 
 | ID | Task | Acceptance criterion | Trace |
