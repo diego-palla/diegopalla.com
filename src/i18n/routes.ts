@@ -22,3 +22,16 @@ export function localizedPath(lang: Language): string {
     : `${import.meta.env.BASE_URL}/`;
   return lang === 'en' ? baseUrl : `${baseUrl}${lang}/`;
 }
+
+/**
+ * Base-aware href of a static asset shipped in `public/` (favicons, OG
+ * image). Same rationale as `localizedPath`: a GitHub Pages preview build
+ * serves the site under a base path, so a hard-coded `/favicon.svg` would
+ * 404 there while production serves it at the domain root.
+ */
+export function publicAssetPath(filename: string): string {
+  const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  return `${baseUrl}${filename.replace(/^\//, '')}`;
+}

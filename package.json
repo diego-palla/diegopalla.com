@@ -12,10 +12,12 @@
     "test:e2e": "playwright test -c e2e/playwright.config.ts"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "^5.18.2"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^22.20.7",
     "typescript": "^5.9.3",

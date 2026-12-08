@@ -1,0 +1,54 @@
+# Manual-only LH-01 pipeline (owner decision 2026-12-08).
+# LH-01 is recorded per run instead of enforced on every push: Lighthouse is
+# slow and noisy on shared runners. Dispatch it from the Actions tab or with
+#   gh workflow run lighthouse.yml
+# Leave base_url empty to build the site and audit the local preview; set it to
+# audit an already deployed URL (the Pages preview or production).
+
+name: Lighthouse (LH-01)
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Base URL to audit (empty = build and audit the local preview)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: LH-01 manual gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: inputs.base_url == ''
+        run: npm ci
+
+      - name: Build and audit the local preview
+        if: inputs.base_url == ''
+        run: |
+          set -euo pipefail
+          npm run build
+          npx astro preview --port 4322 > /tmp/preview.log 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -sf http://localhost:4322/ > /dev/null; then break; fi
+            sleep 2
+          done
+          node scripts/lighthouse-gate.mjs http://localhost:4322
+
+      - name: Audit a deployed URL
+        if: inputs.base_url != ''
+        run: node scripts/lighthouse-gate.mjs "${{ inputs.base_url }}"
