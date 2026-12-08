@@ -1,0 +1,7 @@
+# diegopalla.com — robots policy (T-021).
+# Static, privacy-first site: every agent may crawl everything; no paths are
+# disallowed. The sitemap index advertises the three landing URLs.
+User-agent: *
+Disallow:
+
+Sitemap: https://www.diegopalla.com/sitemap-index.xml

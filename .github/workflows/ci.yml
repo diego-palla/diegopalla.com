@@ -1,5 +1,7 @@
-# CI gates for diegopalla.com (MF-01, T-004).
-# Mirrors docs/06-test-plan.md §2: BUILD-01 (astro check + build) and LANG-01 (language guard).
+# CI gates for diegopalla.com (MF-01, T-004; MF-04, T-017/T-018 wiring).
+# Mirrors docs/06-test-plan.md §2 and §4: BUILD-01 (astro check + build), LANG-01
+# (language guard), UNIT-01 (Vitest, from MF-02) and the Playwright suite with
+# axe (from MF-04: E2E-01…04 + A11Y-01).
 # Docs-only changes still run the language guard but skip the build. The job always runs
 # because "Build and language gates" is a required status check on master.
 # No secrets: this repository is public and static (ADR-002, ADR-004).
@@ -34,9 +36,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Only code, configuration or workflow changes need a build.
+          # Only site-affecting paths need a build: source, configuration,
+          # workflows, the QA-owned E2E suite and the public assets (robots.txt,
+          # favicon set, OG image) all influence what gets built and verified.
           # Documentation, ADRs and other non-code files keep the language guard only.
-          code_paths='^(src/|scripts/|package\.json|package-lock\.json|tsconfig\.json|astro\.config\.mjs|\.github/workflows/)'
+          code_paths='^(src/|e2e/|public/|scripts/|package\.json|package-lock\.json|tsconfig\.json|astro\.config\.mjs|\.github/workflows/)'
 
           if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
             base='${{ github.event.pull_request.base.sha }}'
@@ -96,3 +100,27 @@ jobs:
       - name: Build
         if: steps.changes.outputs.code == 'true'
         run: npm run build
+
+      # UNIT-01 (docs/06-test-plan.md §4): dictionary completeness and
+      # collection schema invariants.
+      - name: Unit tests
+        if: steps.changes.outputs.code == 'true'
+        run: npm test
+
+      - name: Cache Playwright browsers
+        if: steps.changes.outputs.code == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.changes.outputs.code == 'true'
+        run: npx playwright install --with-deps chromium
+
+      # E2E-01…04 + A11Y-01 (docs/06-test-plan.md §2): the Playwright config
+      # builds and serves the production output itself, then runs the suite
+      # including the axe scans.
+      - name: Playwright E2E and axe
+        if: steps.changes.outputs.code == 'true'
+        run: npm run test:e2e

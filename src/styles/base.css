@@ -41,6 +41,25 @@ a {
   outline-offset: 2px;
 }
 
+/* --- Minimum target size (2.5.8) ------------------------------------- */
+/*
+ * Standalone links that occupy their own list item or paragraph (the project
+ * "visit" links, the contact links, the footer source link, the 404 home
+ * link) get a >= 24x24 px hit area (WCAG 2.2 AA, 2.5.8). They are not
+ * sentence-inline text, so the taller rows do not disturb the reading flow;
+ * the underline position and every computed color stay unchanged. The
+ * language switcher links and the theme toggle above already meet the same
+ * minimum by construction.
+ */
+.project-link a,
+.contact-list a,
+footer a,
+.not-found a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 /* --- Skip link (2.4.1): off-canvas until focused, then in flow at the top. */
 .skip-link {
   position: absolute;

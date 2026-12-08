@@ -2,9 +2,9 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
-import { dictionaries, type Language } from '../i18n';
+import { dictionaries, LANGUAGES, type Language } from '../i18n';
 import { LINKS } from '../i18n/links';
-import { LANGUAGE_ROUTES, localizedPath } from '../i18n/routes';
+import { LANGUAGE_ROUTES, localizedPath, publicAssetPath } from '../i18n/routes';
 
 /**
  * Shared page shell for every route: `<html lang>`, SEO head, the no-flash
@@ -21,7 +21,8 @@ interface Props {
   description: string;
   /**
    * Route path used to build the canonical URL; omit it on pages without a
-   * canonical (the 404 pages), which also skips the hreflang alternates.
+   * canonical (the 404 pages), which also skips the hreflang alternates and
+   * the Open Graph metadata that mirrors the canonical gate.
    */
   canonicalPath?: string;
 }
@@ -42,6 +43,14 @@ const alternates = [
   { hreflang: 'x-default', href: new URL(LANGUAGE_ROUTES.en, site).href },
 ];
 
+// Open Graph (FR-07, T-021): same gating as the canonical above — only real
+// content routes advertise themselves to link unfurlers. Every value comes
+// from the page props or the dictionary (NFR-07); the image lives as a static
+// copy in `public/` on the production origin (the MF-02 decision that
+// indexable URLs never carry the build base path).
+const ogAlternates = LANGUAGES.filter((other) => other !== lang);
+const ogImage = new URL('og-image.jpg', site).href;
+
 const copyright = dict.footer.copyright.replace('{year}', String(new Date().getFullYear()));
 ---
 
@@ -52,6 +61,9 @@ const copyright = dict.footer.copyright.replace('{year}', String(new Date().getF
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={publicAssetPath('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={publicAssetPath('favicon-192.png')} />
+    <link rel="apple-touch-icon" href={publicAssetPath('apple-touch-icon.png')} />
     {
       canonical && (
         <Fragment>
@@ -59,6 +71,16 @@ const copyright = dict.footer.copyright.replace('{year}', String(new Date().getF
           {alternates.map((alternate) => (
             <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
           ))}
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:locale" content={lang} />
+          {ogAlternates.map((alternate) => (
+            <meta property="og:locale:alternate" content={alternate} />
+          ))}
+          <meta property="og:image" content={ogImage} />
+          <meta property="og:image:alt" content={dict.hero.photoAlt} />
         </Fragment>
       )
     }
