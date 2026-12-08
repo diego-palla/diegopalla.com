@@ -1,6 +1,6 @@
 # ADR-001 — Astro static stack
 
-**Status:** accepted (Phase 0, 2026-12-07; amended 2026-12-07: Astro 7 upgrade planned as MF-06) · **Scope:** site framework
+**Status:** accepted (Phase 0, 2026-12-07; amended 2026-12-08: Astro 7 shipped in MF-06) · **Scope:** site framework
 
 ## Context
 
@@ -17,7 +17,7 @@ tooling and low maintenance. The repo is public and free-tier hosted.
 
 ## Decision
 
-**Astro 5 + TypeScript (strict), `output: 'static'`, Vite build, Node 22.**
+**Astro 7 + TypeScript (strict), `output: 'static'`, Vite 8 build, Node 22 (>= 22.23.4).**
 Content as zod-validated collections; UI strings as typed dictionaries; the only
 allowed interactive island is the theme toggle (degrading to CSS-only).
 
@@ -28,10 +28,13 @@ allowed interactive island is the theme toggle (degrading to CSS-only).
 - The team/agents must know Astro conventions (small learning cost, offset by docs).
 - Upgrades are minor-version bumps with migration notes; pinned in `package.json`.
 
-## Amendment (2026-12-07)
+## Amendment (2026-12-08)
 
 The owner approved upgrading to **Astro 7** as a new final micro-phase
 (**MF-06**, after MF-05) to clear the `npm audit` advisories of the Astro 5
-tree. Until MF-06 runs, the project stays on Astro 5.18.x. MF-06 must re-run
-every gate, resolve the audit and update the Decision section above to the new
-major.
+tree. MF-06 upgraded the project to Astro 7.4.x on 2026-12-08/09: the Rust
+compiler (stricter HTML), the Sätteri Markdown processor and the JSX
+whitespace default required no template changes; the pinned
+`@astrojs/language-server` override was no longer needed and was removed;
+`npm audit` reports **0 vulnerabilities**. Every gate was re-run green
+(`astro check`, build, unit 34/34, E2E 97/97).

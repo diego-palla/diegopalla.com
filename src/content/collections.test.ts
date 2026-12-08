@@ -67,7 +67,7 @@ function collectStrings(value: unknown): string[] {
   return [];
 }
 
-function parseOrThrow<T extends z.ZodTypeAny>(schema: T, data: unknown): z.infer<T> {
+function parseOrThrow<T extends z.ZodType>(schema: T, data: unknown): z.infer<T> {
   const parsed = schema.safeParse(data);
   if (!parsed.success) {
     const issues = parsed.error.issues
