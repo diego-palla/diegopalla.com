@@ -74,3 +74,12 @@
 | T-027 | Re-run the full gate suite on the three routes (UNIT-01, E2E-01…04, A11Y-01, LH-01, SEO-01) and fix regressions | All gates green | NFR-01, NFR-02, NFR-07 |
 | T-028 | Clear the `npm audit` advisories (or document a residual with an owner decision) and refresh `package-lock.json` | No critical/high advisories, or a justified residual in `progress.md` | NFR-02 |
 | T-029 | Redeploy production after the upgrade and re-verify `https://www.diegopalla.com` (DevOps) | Deploy green; production checks green; `SECRET_SCAN=CLEAN`, `CONTENT_SCAN=CLEAN` | `06-test-plan.md §5` |
+
+## MF-07 — Design polish: palette
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-030 | Palette proposal: a full scale built from the current Atlantic green, with both models documented — (a) mixing green with a purple and a lavender as accents, or (b) separate selectable themes (green / purple-lavender). Contrast ratios per token. | Owner approves the palette and the model (before dispatch or at the PR review); ADR-005 amended if the frozen direction changes | FR-08, NFR-01 |
+| T-031 | Apply the palette to `src/styles/tokens.css` (light + dark), keeping AA contrast in both themes and no flash on load | BUILD-01 green; contrast checks pass | FR-08, NFR-01 |
+| T-032 | If separate themes win: theme selector beyond light/dark with persistence, `aria-current`, no-JS fallback and E2E coverage. If mixed accents win: assign accent roles and skip the selector. | E2E green for every theme; axe 0 violations | FR-08, NFR-03 |
+| T-033 | Visual verification and owner sign-off: screenshots per theme and route, Lighthouse and axe re-run, decision recorded in `progress.md` | All gates green; owner accepts the look | NFR-02 |

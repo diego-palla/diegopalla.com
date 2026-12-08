@@ -12,6 +12,7 @@
 | MF-04 | Quality gates | [ ] | — | — | — |
 | MF-05 | Deploy and DNS | [ ] | — | — | — |
 | MF-06 | Astro 7 upgrade | [ ] | — | — | Planned after MF-05 (owner decision 2026-12-07) |
+| MF-07 | Design polish: palette | [ ] | — | — | Planned after MF-06. Owner likes the current dark green and the green interplay; pending decision: mix green with a purple and a lavender, or split them into separate selectable themes. Not to be implemented until requested |
 
 ## MF-01 gate evidence (2026-12-07)
 
@@ -91,6 +92,7 @@ re-staged per the MF-02 approach). The orchestrator's own runs:
 | 2026-12-07 (MF-01) | CI is change-aware: build/check run only when code, config or workflows change; the language guard always runs (docs and ADRs included); docs-only pushes do not redeploy Pages |
 | 2026-12-07 (tooling) | VS Code workspace config added (`.vscode/`: launch configs for the Astro dev server and the language guard, tasks for the gates, recommended extensions, settings) and documented in the README |
 | 2026-12-07 | Astro 7 upgrade approved as **MF-06**, a new final micro-phase after MF-05 (ADR-001 amended) |
+| 2026-12-08 | **MF-07 (design polish: palette)** added at the end of the queue, after MF-06: the owner likes the Atlantic green scale; the palette decision (green + purple/lavender mixed vs separate selectable themes) stays pending and is recorded in the MF-07 row |
 | 2026-12-07 (MF-01) | MF-01 closure merged (PR #1); MF-02 authorized by the owner's explicit run instruction (non-interactive run) |
 | 2026-12-07 (MF-02) | Sandbox constraint recorded: `/workspace` is root-owned for the run user, so new top-level entries (`node_modules/`, `e2e/`, root configs) cannot be created there; all npm/browser gates ran in the writable mirror clone `/tmp/opencode/mf02` and the deliverables were synced back byte-identically. The QA-owned `e2e/` (7 files) stays blocked from the tree root: it is delivered from the mirror with a checksum manifest and the PR workflow copies it in (`cp -a /tmp/opencode/mf02/e2e /workspace/`). Not a repository defect — an environment limitation of this run only |
 | 2026-12-07 (MF-02) | Anchor preservation (ADR-003) implemented as a 7-line dependency-free inline script (`is:inline`, no framework island): fragments never reach the server, so this is the only mechanism that can satisfy it; without JS the switcher links still resolve to the localized routes (NFR-03 read as: "islands" = hydrated framework components, not progressive enhancement) |
