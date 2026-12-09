@@ -1,0 +1,41 @@
+---
+/**
+ * Decorative diagram for the #methodology section (MF-07, T-035): a circular
+ * loop of one thick arc with an arrowhead, suggesting iteration.
+ *
+ * Purely ornamental: no text, no meaning conveyed except visually, hidden
+ * from assistive technology (`aria-hidden`). All fills and strokes resolve
+ * from the palette tokens in `tokens.css`, so the diagram re-skins with the
+ * theme. The intrinsic width (480) is shrunk by `svg.diagram { max-width:
+ * 100% }` on narrow viewports.
+ */
+---
+
+<svg
+  class="diagram"
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 480 240"
+  width="480"
+  height="240"
+>
+  <!-- A 270-degree arc: from the top-right gap, around the bottom, to the
+       top-left gap, drawn clockwise. -->
+  <path
+    d="M 289.5 70.5 A 70 70 0 1 1 190.5 70.5"
+    fill="none"
+    stroke="var(--color-accent-2)"
+    stroke-width="10"
+    stroke-linecap="round"></path>
+  <!-- Arrowhead at the arc end, pointing along the direction of travel. -->
+  <polygon points="200.4,60.6 197.6,77.6 183.4,63.4" fill="var(--color-accent-2)"></polygon>
+  <!-- Start marker and an inner echo ring. -->
+  <circle cx="289.5" cy="70.5" r="7" fill="var(--color-accent-soft)"></circle>
+  <circle
+    cx="240"
+    cy="120"
+    r="34"
+    fill="none"
+    stroke="var(--color-accent-3)"
+    stroke-width="8"></circle>
+</svg>

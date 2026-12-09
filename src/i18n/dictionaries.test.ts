@@ -48,20 +48,41 @@ describe('UI dictionaries (UNIT-01)', () => {
     }
   });
 
-  it('declares the four landing sections and the three language labels', () => {
+  it('declares the seven landing sections and the three language labels', () => {
     for (const dictionary of [en, es, gl]) {
       expect(Object.keys(dictionary.sections).sort()).toEqual([
         'about',
         'contact',
         'experience',
+        'hobbies',
+        'methodology',
         'projects',
+        'skills',
       ]);
       expect(Object.keys(dictionary.language).sort()).toEqual(['en', 'es', 'gl', 'navLabel']);
     }
   });
 
   it('defines language-specific site titles and descriptions', () => {
-    expect(new Set([en.site.title, es.site.title, gl.site.title]).size).toBe(3);
+    // MF-07 (T-036): the owner-approved es/gl title is intentionally the same
+    // untranslated string in both languages; only English differs.
+    expect(es.site.title).toBe('Diego Palla · Engineering Manager');
+    expect(gl.site.title).toBe('Diego Palla · Engineering Manager');
+    expect(new Set([en.site.title, es.site.title]).size, 'the en title differs from es/gl').toBe(2);
     expect(new Set([en.site.description, es.site.description, gl.site.description]).size).toBe(3);
+  });
+
+  it('mentions SW & AI in every hero tagline without .NET (T-036)', () => {
+    for (const [name, dictionary] of Object.entries(dictionaries)) {
+      expect(dictionary.hero.tagline, `${name} hero.tagline mentions SW & AI`).toContain('SW & AI');
+      expect(dictionary.hero.tagline, `${name} hero.tagline drops .NET`).not.toContain('.NET');
+    }
+  });
+
+  it('keeps the header role untranslated in es and gl (T-036)', () => {
+    expect(es.header.role).toBe('Engineering Manager');
+    expect(gl.header.role).toBe('Engineering Manager');
+    expect(es.site.title, 'the es site title keeps the role').toContain('Engineering Manager');
+    expect(gl.site.title, 'the gl site title keeps the role').toContain('Engineering Manager');
   });
 });

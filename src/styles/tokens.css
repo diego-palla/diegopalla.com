@@ -1,5 +1,8 @@
 /*
- * Design tokens — "Atlantic minimal" (ADR-005, T-014).
+ * Design tokens — "Atlantic minimal" (ADR-005, T-014), extended in MF-07
+ * (T-030...T-032) with the mixed-accent palette: the Atlantic green stays
+ * the primary accent and a purple/lavender family joins it as secondary
+ * and decorative accents (owner-approved model (a); no theme selector).
  *
  * Light theme on `:root`; dark theme in TWO places that must stay in sync
  * (the unit test `tokens.test.ts` enforces the sync):
@@ -8,9 +11,27 @@
  *   2. `@media (prefers-color-scheme: dark) { :root:not([data-theme]) }` —
  *      the pure-CSS fallback for JavaScript-disabled visitors (NFR-03).
  *
- * Every text/muted/accent token reaches >= 4.5:1 against BOTH background
- * tokens in BOTH themes (WCAG 2.2 AA, 1.4.3; NFR-01). The accent is the single
- * Atlantic blue-green family required by ADR-005. All colors are opaque hex:
+ * Every text token (text / muted / accent / accent-2) reaches >= 4.5:1
+ * against ALL THREE background tokens (bg / surface / surface-alt) in BOTH
+ * themes (WCAG 2.2 AA, 1.4.3; NFR-01) — measured ratios, T-030:
+ *
+ *   LIGHT     --color-bg  --color-surface  --color-surface-alt
+ *   text         12.89        13.57             11.61
+ *   muted         6.23         6.55              5.61
+ *   accent        5.79         6.09              5.21   <- lowest pair
+ *   accent-2      7.33         7.72              6.61
+ *
+ *   DARK       --color-bg  --color-surface  --color-surface-alt
+ *   text         15.20        13.57             12.59
+ *   muted         8.55         7.63              7.09
+ *   accent       10.25         9.14              8.49
+ *   accent-2      7.99         7.13              6.62
+ *
+ * Accent roles (T-032): --color-accent = links, focus, timeline markers;
+ * --color-accent-2 = secondary emphasis (cluster titles);
+ * --color-accent-3 and --color-accent-soft = DECORATIVE only (diagram
+ * fills, rules, chips; never a text color, never a background behind text);
+ * --color-surface-alt = tinted section bands. All colors are opaque hex:
  * the contrast helper of the E2E suite needs an opaque bottom layer.
  */
 
@@ -20,9 +41,13 @@
   /* Color tokens — light theme */
   --color-bg: #faf9f7; /* warm off-white page */
   --color-surface: #ffffff; /* cards and raised blocks */
+  --color-surface-alt: #eeecf7; /* tinted section bands */
   --color-text: #223038; /* deep slate ink */
   --color-text-muted: #4f6068; /* secondary text, still AA */
   --color-accent: #0e6e68; /* deep Atlantic teal */
+  --color-accent-2: #5b3fa8; /* purple, secondary emphasis, AA text-safe */
+  --color-accent-3: #c4b5f0; /* lavender, decorative */
+  --color-accent-soft: #d7e9e6; /* green tint, decorative */
   --color-border: #e3e0d8; /* hairline separators (decorative) */
 
   /* Type scale — fluid between 20rem and 80rem viewports (system sans, NFR-04) */
@@ -52,7 +77,7 @@
   --radius-pill: 999px;
 
   /* Layout */
-  --container-max: 52rem;
+  --container-max: 72rem;
   --container-padding: clamp(1.25rem, 5vw, 2rem);
 }
 
@@ -62,9 +87,13 @@
   /* Color tokens — dark theme (keep in sync with the media fallback below) */
   --color-bg: #10181c; /* deep Atlantic ink */
   --color-surface: #182329;
+  --color-surface-alt: #1e2836;
   --color-text: #e8edee;
   --color-text-muted: #a4b6bd;
   --color-accent: #62d6c9; /* Atlantic aqua */
+  --color-accent-2: #b8a1ec; /* lavender-purple, AA text-safe */
+  --color-accent-3: #cdbef4; /* pale lavender, decorative */
+  --color-accent-soft: #1f3d3a; /* deep green tint, decorative */
   --color-border: #2a3a41;
 }
 
@@ -77,9 +106,13 @@
     /* Same values as :root[data-theme="dark"] above (unit-checked). */
     --color-bg: #10181c;
     --color-surface: #182329;
+    --color-surface-alt: #1e2836;
     --color-text: #e8edee;
     --color-text-muted: #a4b6bd;
     --color-accent: #62d6c9;
+    --color-accent-2: #b8a1ec;
+    --color-accent-3: #cdbef4;
+    --color-accent-soft: #1f3d3a;
     --color-border: #2a3a41;
   }
 }

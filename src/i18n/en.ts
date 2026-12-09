@@ -5,6 +5,10 @@
  * or extra key is a TypeScript error and the three key sets stay identical
  * (gate UNIT-01). Every string is allowlisted site copy
  * (docs/04-content-and-data-policy.md §2): no personal data beyond it.
+ *
+ * MF-07 (T-034...T-036): the in-page section menu, the new sections and the
+ * ES/GL copy refinements extend this shape; "Engineering Manager" stays
+ * untranslated in every language.
  */
 export const en = {
   site: {
@@ -25,7 +29,7 @@ export const en = {
   },
   hero: {
     title: 'Diego Palla',
-    tagline: 'Engineering manager and .NET architect based in A Coruña, Galicia.',
+    tagline: 'Engineering manager working across SW & AI, based in A Coruña, Galicia.',
     photoAlt: 'Portrait photo of Diego Palla',
   },
   theme: {
@@ -34,22 +38,32 @@ export const en = {
     dark: 'Dark',
     light: 'Light',
   },
+  sectionNav: {
+    label: 'Sections',
+  },
   sections: {
     about: 'About',
+    skills: 'Skills & practices',
+    methodology: 'Methodology & delivery',
     experience: 'Experience',
     projects: 'Projects',
+    hobbies: 'Beyond work',
     contact: 'Contact',
   },
   experience: {
     present: 'present',
+    earlier: 'Earlier roles',
   },
   projects: {
     visit: 'Visit site',
+    more: 'More projects',
   },
   contact: {
     intro: 'You can find me on:',
     linkedin: 'LinkedIn profile',
     github: 'GitHub profile',
+    fabLabel: 'Contact',
+    fabName: 'Contact menu',
   },
   footer: {
     copyright: '© {year} Diego Palla. All rights reserved.',

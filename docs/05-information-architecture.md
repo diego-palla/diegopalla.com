@@ -11,16 +11,21 @@
 | `/gl/` | Galician | Same landing, translated |
 | `/404` (and per-language fallback) | Active language | Localized "not found" with home link |
 
-One landing page, four anchor sections: `#about`, `#experience`, `#projects`,
-`#contact` (FR-01). The header shows the identity, the language switcher and the
-theme toggle; the footer shows the copyright line, the license note and the
-source link to the GitHub repository.
+One landing page, seven anchor sections (MF-07): `#about`, `#skills`,
+`#methodology`, `#experience`, `#projects`, `#hobbies`, `#contact` (FR-01).
+The header shows the identity, the language switcher and the theme toggle; an
+in-page section menu under the header links every section (MF-07, T-034); a
+floating contact menu in a viewport corner repeats the contact links
+(MF-07, T-034; both landing-only); the footer shows the copyright line, the
+license note and the source link to the GitHub repository.
 
 ## 2. Content model (Astro content collections + i18n dictionaries)
 
 | Collection / file | Schema (zod) | Notes |
 | --- | --- | --- |
 | `src/content/about.<lang>.md` | `summary: string`, optional `paragraphs: string[]` | Owner-editable bio; no strings inside components |
+| `src/content/skills.<lang>.json` | clusters: `id, area ('skills'|'methodology'), title, items[]` | MF-07 (T-035): the owner-approved practice list, labels language-neutral |
+| `src/content/hobbies.<lang>.md` | `lang`, body | MF-07 (T-035): drafted from the allowlisted football-coaching facts |
 | `src/content/experience.<lang>.json` | entries: `role, org, start, end?, location, note?` | Timeline data, one file per language |
 | `src/content/projects.<lang>.json` | entries: `title, description, tech[], url?, featured` | Public projects only (see §5) |
 | `src/i18n/{en,es,gl}.ts` | identical key sets (`typeof en` enforced) | UI strings: nav labels, section titles, footer, 404 |
@@ -37,6 +42,9 @@ language versions from those facts; the user reviews Spanish and Galician
 mechanism (US-05).
 
 ## 4. Experience timeline — approved facts
+
+MF-07 (T-033): the three newest entries render prominently on the timeline;
+the ten older ones compress into a compact list (role, organization, start).
 
 | Period | Role | Organization | Location |
 | --- | --- | --- | --- |
@@ -56,7 +64,9 @@ mechanism (US-05).
 
 ## 5. Projects — approved for the MVP cards
 
-Public projects (already public on the owner's LinkedIn profile):
+Public projects (already public on the owner's LinkedIn profile). MF-07
+(T-033): the featured ones render as cards; the rest render in a compact
+"more projects" list.
 
 | Project | Description (source) | Link |
 | --- | --- | --- |
@@ -79,4 +89,7 @@ point 4.
 - Profile photo: `../assets/diego-palla-profile.jpg` (local staging outside the
   repo) → copied to `src/assets/` and optimized in MF-03 (T-016).
 - Favicon set (SVG + PNG fallbacks) generated in MF-04 (T-021).
+- Decorative inline SVG diagrams for `#skills` and `#methodology` (MF-07,
+  T-035): abstract, `aria-hidden`, token-colored, no text inside; no new
+  raster imagery.
 - No other personal imagery in the MVP.

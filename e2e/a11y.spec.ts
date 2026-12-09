@@ -47,6 +47,11 @@ const HOVER_TARGETS = [
   { label: 'contact link', selector: '#contact a' },
   { label: 'footer link', selector: 'footer a' },
   { label: 'theme toggle', selector: '[data-theme-toggle]' },
+  // MF-07 additions: the in-page menu and the floating contact summary. The
+  // fab panel links are skipped on purpose: the panel is closed by default,
+  // so a hover probe would need an interaction this helper does not model.
+  { label: 'section nav link', selector: 'nav.section-nav a' },
+  { label: 'contact fab summary', selector: 'div.contact-fab summary' },
 ] as const;
 
 /**
