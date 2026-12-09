@@ -1,34 +1,43 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'astro/zod';
-import { experienceEntrySchema, projectEntrySchema } from '../schemas';
-import experienceEn from './experience.en.json';
-import experienceEs from './experience.es.json';
-import experienceGl from './experience.gl.json';
-import projectsEn from './projects.en.json';
-import projectsEs from './projects.es.json';
-import projectsGl from './projects.gl.json';
+import { experienceEntrySchema, projectEntrySchema, skillClusterSchema } from '../schemas';
 import aboutEn from './about.en.md?raw';
 import aboutEs from './about.es.md?raw';
 import aboutGl from './about.gl.md?raw';
+import experienceEn from './experience.en.json';
+import experienceEs from './experience.es.json';
+import experienceGl from './experience.gl.json';
+import hobbiesEn from './hobbies.en.md?raw';
+import hobbiesEs from './hobbies.es.md?raw';
+import hobbiesGl from './hobbies.gl.md?raw';
+import projectsEn from './projects.en.json';
+import projectsEs from './projects.es.json';
+import projectsGl from './projects.gl.json';
+import skillsEn from './skills.en.json';
+import skillsEs from './skills.es.json';
+import skillsGl from './skills.gl.json';
 
 /**
  * Gate UNIT-01: collection invariants. The same zod schemas that
  * `src/content.config.ts` plugs into the Astro collections are validated
  * here against the raw files, so a regression fails the unit suite even
  * before it can fail the build. Literals below are the approved facts of
- * docs/05-information-architecture.md (§4 timeline, §5 projects) — proper
- * nouns and identifiers that are identical in the three languages; no
- * translated copy is asserted.
+ * docs/05-information-architecture.md (§4 timeline, §5 projects) and the
+ * owner-approved MF-07 competence list — proper nouns and identifiers that
+ * are identical in the three languages; no translated copy is asserted.
  */
 
 const languages = ['en', 'es', 'gl'] as const;
 
 const experienceFiles = { en: experienceEn, es: experienceEs, gl: experienceGl };
 const projectsFiles = { en: projectsEn, es: projectsEs, gl: projectsGl };
+const skillsFiles = { en: skillsEn, es: skillsEs, gl: skillsGl };
 const aboutFiles = { en: aboutEn, es: aboutEs, gl: aboutGl };
+const hobbiesFiles = { en: hobbiesEn, es: hobbiesEs, gl: hobbiesGl };
 
 const experienceListSchema = z.array(experienceEntrySchema);
 const projectsListSchema = z.array(projectEntrySchema);
+const skillsListSchema = z.array(skillClusterSchema);
 
 /** Approved timeline (05 §4): 13 entries, 9 organizations, 3 locations. */
 const EXPERIENCE_ENTRY_COUNT = 13;
@@ -56,6 +65,37 @@ const APPROVED_PROJECT_URLS = [
 ] as const;
 const FEATURED_PROJECT_IDS = ['laliga-dsp', 'imms-inditex', 'worldremit-services'] as const;
 const APPROVED_TECH_LABELS = ['Data science', 'Android', 'iOS', 'Web', 'CRM'] as const;
+
+/**
+ * Owner-approved competence list (MF-07, T-035): language-neutral labels,
+ * identical and verbatim in the three skills collections. Their union must
+ * equal this list exactly — no extra skill, none missing.
+ */
+const APPROVED_COMPETENCES = [
+  'AI',
+  'SDD',
+  'DDD',
+  'Cloud',
+  'DevOps',
+  'Delivery',
+  'Expectation Management',
+  'Communication',
+  'Budget Management',
+  'Product Ownership',
+  'Business Context',
+  'Continuous Improvement',
+  'Agile',
+  'SCRUM',
+  'Lean',
+  'Feedback Culture',
+  'Clean Code',
+  'SOLID',
+  'YAGNI',
+  'Innovation',
+] as const;
+
+/** Approved skill clusters (MF-07, T-035): four ids across the two areas. */
+const SKILL_CLUSTER_COUNT = 4;
 
 /** Recursively collect every string leaf of a JSON value. */
 function collectStrings(value: unknown): string[] {
@@ -122,6 +162,17 @@ describe('experience collections (UNIT-01)', () => {
     for (const lang of languages) {
       const entries = parseOrThrow(experienceListSchema, experienceFiles[lang]);
       expect(entries.filter((entry) => entry.end === undefined || entry.end === null)).toHaveLength(2);
+    }
+  });
+
+  it('keeps the current role title untranslated in es and gl (T-036)', () => {
+    for (const lang of ['es', 'gl'] as const) {
+      const entries = parseOrThrow(experienceListSchema, experienceFiles[lang]);
+      const current = entries.find((entry) => entry.id === 'plain-concepts-2023-11');
+      expect(current, 'the plain-concepts-2023-11 entry exists').toBeDefined();
+      expect(current!.role, `experience.${lang}.json role of plain-concepts-2023-11`).toBe(
+        'Engineering Manager',
+      );
     }
   });
 });
@@ -207,6 +258,126 @@ describe('about collection (UNIT-01)', () => {
       expect(raw, `about.${lang}.md has a non-empty summary`).toMatch(/^summary:\s*["'].+["']\s*$/m);
     }
   });
+
+  it('drops the Azure IoT bootcamp from every language (T-036)', () => {
+    for (const lang of languages) {
+      expect(
+        aboutFiles[lang],
+        `about.${lang}.md must not mention the Azure IoT bootcamp`,
+      ).not.toMatch(/azure\s+iot/i);
+    }
+  });
+
+  it('keeps the Universidade da Coruña degrees in every language (T-036)', () => {
+    for (const lang of languages) {
+      expect(aboutFiles[lang], `about.${lang}.md keeps the education line`).toContain(
+        'Universidade da Coruña',
+      );
+    }
+  });
+
+  it('keeps the es and gl summaries headed by the untranslated role (T-036)', () => {
+    for (const lang of ['es', 'gl'] as const) {
+      const summary = /^summary:\s*["']([^"']+)["']\s*$/m.exec(aboutFiles[lang]);
+      expect(summary, `about.${lang}.md declares a summary`).not.toBeNull();
+      expect(
+        summary![1],
+        `the about.${lang} summary starts with "Engineering Manager"`,
+      ).toMatch(/^Engineering Manager/);
+      expect(aboutFiles[lang], `the about.${lang} copy keeps "Engineering Manager"`).toContain(
+        'Engineering Manager',
+      );
+    }
+  });
+
+  it('moves the football coaching sentence out of the about bodies (T-035)', () => {
+    for (const lang of languages) {
+      expect(aboutFiles[lang], `about.${lang}.md must not carry the football fact`).not.toMatch(
+        /UEFA\s*B|football|f[úu]tbol/i,
+      );
+    }
+  });
+});
+
+describe('hobbies collection (UNIT-01, T-035)', () => {
+  it('has one markdown file per language declaring its lang', () => {
+    for (const lang of languages) {
+      const raw = hobbiesFiles[lang];
+      expect(raw, `hobbies.${lang}.md has a frontmatter block`).toMatch(/^---\r?\n[\s\S]*?\r?\n---/);
+      expect(
+        raw,
+        `hobbies.${lang}.md declares its language`,
+      ).toMatch(new RegExp(`^lang:\\s*${lang}\\s*$`, 'm'));
+      const body = raw.replace(/^---[\s\S]*?---/, '').trim();
+      expect(body, `hobbies.${lang}.md has a non-empty body`).not.toBe('');
+    }
+  });
+
+  it('carries the approved football coaching fact in every language', () => {
+    for (const lang of languages) {
+      expect(hobbiesFiles[lang], `hobbies.${lang}.md mentions the UEFA B credential`).toMatch(
+        /UEFA\s*B/,
+      );
+    }
+  });
+});
+
+describe('skills collections (UNIT-01, T-035)', () => {
+  for (const lang of languages) {
+    it(`skills.${lang}.json validates with the four approved clusters`, () => {
+      const clusters = parseOrThrow(skillsListSchema, skillsFiles[lang]);
+      expect(clusters).toHaveLength(SKILL_CLUSTER_COUNT);
+      expect(new Set(clusters.map((cluster) => cluster.id)).size, 'cluster ids are unique').toBe(
+        SKILL_CLUSTER_COUNT,
+      );
+      expect(
+        clusters.filter((cluster) => cluster.area === 'skills').length,
+        `skills.${lang}.json holds clusters of the "skills" area`,
+      ).toBeGreaterThan(0);
+      expect(
+        clusters.filter((cluster) => cluster.area === 'methodology').length,
+        `skills.${lang}.json holds clusters of the "methodology" area`,
+      ).toBeGreaterThan(0);
+      for (const cluster of clusters) {
+        expect(cluster.items.length, `cluster "${cluster.id}" has at least one item`).toBeGreaterThan(
+          0,
+        );
+      }
+    });
+
+    it(`covers exactly the approved twenty competences in skills.${lang}.json`, () => {
+      const clusters = parseOrThrow(skillsListSchema, skillsFiles[lang]);
+      const items = clusters.flatMap((cluster) => cluster.items);
+      expect(items.sort(), `skills.${lang}.json item union`).toEqual([...APPROVED_COMPETENCES].sort());
+      expect(new Set(items).size, `skills.${lang}.json items are unique`).toBe(
+        APPROVED_COMPETENCES.length,
+      );
+    });
+  }
+
+  it('keeps the cluster id sets identical across the three files', () => {
+    const reference = parseOrThrow(skillsListSchema, skillsFiles.en);
+    const referenceIds = new Set(reference.map((cluster) => cluster.id));
+    for (const lang of ['es', 'gl'] as const) {
+      const clusters = parseOrThrow(skillsListSchema, skillsFiles[lang]);
+      expect(new Set(clusters.map((cluster) => cluster.id))).toEqual(referenceIds);
+    }
+  });
+
+  it('keeps the language-neutral competence items identical across languages', () => {
+    const reference = parseOrThrow(skillsListSchema, skillsFiles.en);
+    for (const lang of ['es', 'gl'] as const) {
+      const clusters = parseOrThrow(skillsListSchema, skillsFiles[lang]);
+      for (const cluster of clusters) {
+        const match = reference.find((candidate) => candidate.id === cluster.id);
+        expect(match, `cluster ${cluster.id} exists in every language`).toBeDefined();
+        expect(
+          [...cluster.items].sort(),
+          `items of ${cluster.id} are language-neutral in skills.${lang}.json`,
+        ).toEqual([...match!.items].sort());
+      }
+    }
+  });
 });
 
 describe('content hygiene (UNIT-01)', () => {
@@ -217,6 +388,9 @@ describe('content hygiene (UNIT-01)', () => {
       }
       for (const value of collectStrings(projectsFiles[lang])) {
         expect(value.trim(), `projects.${lang}.json has no empty strings`).not.toBe('');
+      }
+      for (const value of collectStrings(skillsFiles[lang])) {
+        expect(value.trim(), `skills.${lang}.json has no empty strings`).not.toBe('');
       }
     }
   });

@@ -429,7 +429,7 @@ test.describe('profile photo (FR-09)', () => {
 // NFR-01: AA contrast in both themes (the MF-03 subset of A11Y-01)
 // ---------------------------------------------------------------------------
 
-const CONTRAST_TARGETS: { label: string; selector: string }[] = [
+const CONTRAST_TARGETS: { label: string; selector: string; prepare?: (page: Page) => Promise<void> }[] = [
   { label: 'body text', selector: 'body' },
   { label: 'hero h1', selector: '.hero h1' },
   { label: 'hero tagline', selector: '.hero p' },
@@ -452,6 +452,33 @@ const CONTRAST_TARGETS: { label: string; selector: string }[] = [
   { label: 'footer text', selector: 'footer p' },
   { label: 'footer link', selector: 'footer a' },
   { label: 'theme toggle', selector: '[data-theme-toggle]' },
+  // MF-07 additions: the new palette, menu, compact lists and sections.
+  { label: 'skills cluster title', selector: '#skills .cluster-title' },
+  { label: 'skills cluster item', selector: '#skills .cluster-items li' },
+  { label: 'experience compact row', selector: '#experience .compact-row' },
+  { label: 'projects compact row', selector: '#projects .compact-row' },
+  { label: 'section nav link', selector: 'nav.section-nav a' },
+  {
+    label: 'section nav current link',
+    selector: 'nav.section-nav a[aria-current="true"]',
+    // aria-current only exists once the script has tracked a section: click
+    // the #experience link so the state is deterministic instead of
+    // depending on the initial scroll position.
+    prepare: async (page) => {
+      const link = page.locator('nav.section-nav a[href="#experience"]');
+      await expect(link, 'the #experience nav link must exist').toHaveCount(1);
+      await link.click();
+      await expect(
+        page.locator('nav.section-nav a[href="#experience"]'),
+        'the clicked nav link must become aria-current',
+      ).toHaveAttribute('aria-current', 'true');
+    },
+  },
+  { label: 'contact fab summary', selector: 'div.contact-fab summary' },
+  { label: 'contact fab panel link', selector: 'div.contact-fab .contact-fab__panel a' },
+  { label: 'hobbies paragraph (tinted band)', selector: '#hobbies p' },
+  { label: 'experience subsection title', selector: '#experience .subsection-title' },
+  { label: 'projects subsection title', selector: '#projects .subsection-title' },
 ];
 
 for (const route of ROUTES) {
@@ -469,6 +496,16 @@ for (const route of ROUTES) {
           )
           .toBe(theme);
         for (const target of CONTRAST_TARGETS) {
+          if (target.prepare) {
+            try {
+              await target.prepare(page);
+            } catch (error) {
+              expect
+                .soft(null, `${target.label}: could not prepare the target: ${(error as Error).message}`)
+                .not.toBeNull();
+              continue;
+            }
+          }
           await expectContrast(page, target.label, target.selector);
         }
       });

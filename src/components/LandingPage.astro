@@ -2,16 +2,44 @@
 import { Image } from 'astro:assets';
 import { getCollection, getEntry, render } from 'astro:content';
 import profilePhoto from '../assets/diego-palla-profile.jpg';
+import MethodologyDiagram from './diagrams/MethodologyDiagram.astro';
+import SkillsDiagram from './diagrams/SkillsDiagram.astro';
 import { dictionaries, type Language } from '../i18n';
 import { LINKS } from '../i18n/links';
 
 /**
  * Landing body shared by the three localized routes (FR-01, FR-03, FR-04,
- * FR-05, FR-09). All copy comes from the content collections and the
- * dictionary of the requested language: no user-facing literal lives in this
- * component (NFR-07). The profile photo is optimized by the astro:assets
- * pipeline (480 px, lazy, async decode) and its alt text is localized.
+ * FR-05, FR-09; MF-07: T-033...T-036). All copy comes from the content
+ * collections and the dictionary of the requested language: no user-facing
+ * literal lives in this component (NFR-07). The profile photo is optimized
+ * by the astro:assets pipeline (480 px, lazy, async decode) and its alt
+ * text is localized.
+ *
+ * Layout contract (T-033): an in-page menu and the hero sit directly in
+ * `main`; every section is a full-bleed band (`.band`, tinted bands carry
+ * `.band--tint`) wrapping exactly one inner `.container`. The three newest
+ * experience entries stay on the timeline and the ten older ones compress
+ * into an open disclosure under the section heading; the three featured
+ * projects stay as cards and the five remaining ones compress below them.
  */
+
+/** Section ids in their required document order (FR-01 as extended in MF-07). */
+const SECTION_IDS = [
+  'about',
+  'skills',
+  'methodology',
+  'experience',
+  'projects',
+  'hobbies',
+  'contact',
+] as const;
+
+/** Per-language collection names, resolved from the requested language. */
+const COLLECTIONS = {
+  experience: { en: 'experience-en', es: 'experience-es', gl: 'experience-gl' },
+  projects: { en: 'projects-en', es: 'projects-es', gl: 'projects-gl' },
+  skills: { en: 'skills-en', es: 'skills-es', gl: 'skills-gl' },
+} as const;
 
 interface Props {
   lang: Language;
@@ -26,23 +54,26 @@ if (!about) {
 }
 const { Content: AboutBody } = await render(about);
 
-const experience =
-  lang === 'en'
-    ? await getCollection('experience-en')
-    : lang === 'es'
-      ? await getCollection('experience-es')
-      : await getCollection('experience-gl');
+const hobbies = await getEntry('hobbies', `hobbies.${lang}`);
+if (!hobbies) {
+  throw new Error(`The "hobbies" collection has no entry for language "${lang}".`);
+}
+const { Content: HobbiesBody } = await render(hobbies);
+
+const experience = await getCollection(COLLECTIONS.experience[lang]);
 // Newest position first; `YYYY-MM` compares correctly as a string.
 const timeline = [...experience].sort((a, b) => b.data.start.localeCompare(a.data.start));
+const recent = timeline.slice(0, 3);
+const earlier = timeline.slice(3);
 
-const projects =
-  lang === 'en'
-    ? await getCollection('projects-en')
-    : lang === 'es'
-      ? await getCollection('projects-es')
-      : await getCollection('projects-gl');
+const projects = await getCollection(COLLECTIONS.projects[lang]);
 // The JSON files already list the projects in the approved order (05 §5).
-const projectCards = [...projects];
+const featured = [...projects].filter((project) => project.data.featured);
+const moreProjects = [...projects].filter((project) => !project.data.featured);
+
+const skills = await getCollection(COLLECTIONS.skills[lang]);
+const skillClusters = [...skills].filter((cluster) => cluster.data.area === 'skills');
+const methodologyClusters = [...skills].filter((cluster) => cluster.data.area === 'methodology');
 
 const contactLinks = [
   { url: LINKS.linkedinProfile, label: dict.contact.linkedin },
@@ -50,7 +81,11 @@ const contactLinks = [
 ];
 ---
 
-<div class="hero">
+<nav class="section-nav container" aria-label={dict.sectionNav.label}>
+  {SECTION_IDS.map((id) => <a href={`#${id}`}>{dict.sections[id]}</a>)}
+</nav>
+
+<div class="hero container">
   <div class="hero-copy">
     <h1>{dict.hero.title}</h1>
     <p>{dict.hero.tagline}</p>
@@ -67,68 +102,252 @@ const contactLinks = [
   />
 </div>
 
-<section id="about">
-  <h2>{dict.sections.about}</h2>
-  <p>{about.data.summary}</p>
-  {about.data.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
-  {about.body && about.body.trim().length > 0 && <AboutBody />}
+<section id="about" class="band">
+  <div class="container">
+    <h2>{dict.sections.about}</h2>
+    <p>{about.data.summary}</p>
+    {about.data.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+    {about.body && about.body.trim().length > 0 && <AboutBody />}
+  </div>
 </section>
 
-<section id="experience">
-  <h2>{dict.sections.experience}</h2>
-  <ol class="timeline">
-    {
-      timeline.map((entry) => (
-        <li>
-          <h3>{entry.data.role}</h3>
-          <p class="entry-org">{entry.data.org}</p>
-          <p class="entry-period">
-            {entry.data.start} – {entry.data.end ?? dict.experience.present}
-          </p>
-          <p class="entry-location">{entry.data.location}</p>
-          {entry.data.note && <p class="entry-note">{entry.data.note}</p>}
-        </li>
-      ))
-    }
-  </ol>
+<section id="skills" class="band band--tint">
+  <div class="container">
+    <h2>{dict.sections.skills}</h2>
+    <ul class="cluster-list">
+      {
+        skillClusters.map((cluster) => (
+          <li class="cluster">
+            <h3 class="cluster-title">{cluster.data.title}</h3>
+            <ul class="cluster-items">
+              {cluster.data.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    <SkillsDiagram />
+  </div>
 </section>
 
-<section id="projects">
-  <h2>{dict.sections.projects}</h2>
-  {
-    projectCards.map((project) => (
-      <article class:list={['project-card', { 'project-card--featured': project.data.featured }]}>
-        <h3>{project.data.title}</h3>
-        {project.data.url && (
-          <p class="project-link">
-            <a href={project.data.url}>{dict.projects.visit}</a>
-          </p>
-        )}
-        <p>{project.data.description}</p>
-        {project.data.tech.length > 0 && (
-          <ul class="tech-list">
-            {project.data.tech.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        )}
-      </article>
-    ))
-  }
+<section id="methodology" class="band">
+  <div class="container">
+    <h2>{dict.sections.methodology}</h2>
+    <ul class="cluster-list">
+      {
+        methodologyClusters.map((cluster) => (
+          <li class="cluster">
+            <h3 class="cluster-title">{cluster.data.title}</h3>
+            <ul class="cluster-items">
+              {cluster.data.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    <MethodologyDiagram />
+  </div>
 </section>
 
-<section id="contact">
-  <h2>{dict.sections.contact}</h2>
-  <p>{dict.contact.intro}</p>
-  <ul class="contact-list">
-    {
-      contactLinks.map((link) => (
-        <li>
+<section id="experience" class="band band--tint">
+  <div class="container">
+    <h2>{dict.sections.experience}</h2>
+    <ol class="timeline">
+      {
+        recent.map((entry) => (
+          <li>
+            <h3>{entry.data.role}</h3>
+            <p class="entry-org">{entry.data.org}</p>
+            <p class="entry-period">
+              {entry.data.start} – {entry.data.end ?? dict.experience.present}
+            </p>
+            <p class="entry-location">{entry.data.location}</p>
+            {entry.data.note && <p class="entry-note">{entry.data.note}</p>}
+          </li>
+        ))
+      }
+    </ol>
+    <details class="earlier-roles" open>
+      <summary>
+        <h3 class="subsection-title">{dict.experience.earlier}</h3>
+      </summary>
+      <ul class="compact-list">
+        {
+          earlier.map((entry) => (
+            <li class="compact-row">
+              <span class="compact-role">{entry.data.role}</span>
+              <span class="compact-sep" aria-hidden="true">·</span>
+              <span class="compact-org">{entry.data.org}</span>
+              <span class="compact-sep" aria-hidden="true">·</span>
+              {/* The compact period shows the start; rendering the end
+                  verbatim would make two Softtek rows contain another
+                  entry's (org, start) pair, breaking the row identity. */}
+              <span class="compact-period">{entry.data.start}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="projects" class="band">
+  <div class="container">
+    <h2>{dict.sections.projects}</h2>
+    <div class="project-grid">
+      {
+        featured.map((project) => (
+          <article class:list={['project-card', { 'project-card--featured': project.data.featured }]}>
+            <h3>{project.data.title}</h3>
+            {project.data.url && (
+              <p class="project-link">
+                <a href={project.data.url}>{dict.projects.visit}</a>
+              </p>
+            )}
+            <p>{project.data.description}</p>
+            {project.data.tech.length > 0 && (
+              <ul class="tech-list">
+                {project.data.tech.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+    <h3 class="subsection-title">{dict.projects.more}</h3>
+    <ul class="compact-list">
+      {
+        moreProjects.map((project) => (
+          <li class="compact-row">
+            <span class="compact-title">{project.data.title}</span>
+            <span class="compact-sep" aria-hidden="true">·</span>
+            <span class="compact-desc">{project.data.description}</span>
+            {project.data.url && <a href={project.data.url}>{dict.projects.visit}</a>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="hobbies" class="band band--tint">
+  <div class="container">
+    <h2>{dict.sections.hobbies}</h2>
+    <HobbiesBody />
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="container">
+    <h2>{dict.sections.contact}</h2>
+    <p>{dict.contact.intro}</p>
+    <ul class="contact-list">
+      {
+        contactLinks.map((link) => (
+          <li>
+            <a href={link.url} rel="me">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<div class="contact-fab">
+  <details class="contact-fab__details">
+    <summary aria-label={dict.contact.fabName}>{dict.contact.fabLabel}</summary>
+    <div class="contact-fab__panel">
+      {
+        contactLinks.map((link) => (
           <a href={link.url} rel="me">
             {link.label}
           </a>
-        </li>
-      ))
+        ))
+      }
+    </div>
+  </details>
+</div>
+
+<script is:inline>
+  // In-page menu enhancement (MF-07, T-034): maintain aria-current="true" on
+  // the nav link of the section currently in view, and remove it from every
+  // other link. The plain anchors already navigate without JavaScript; this
+  // script only tracks which section is current (hash changes and scroll).
+  // No framework, no bundle (NFR-03).
+  (function () {
+    var nav = document.querySelector('nav.section-nav');
+    if (!nav) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var ids = links.map(function (link) {
+      return (link.getAttribute('href') || '').slice(1);
+    });
+    var sections = ids.map(function (id) {
+      return document.getElementById(id);
+    });
+
+    function setCurrent(index) {
+      for (var i = 0; i < links.length; i++) {
+        if (i === index) links[i].setAttribute('aria-current', 'true');
+        else links[i].removeAttribute('aria-current');
+      }
     }
-  </ul>
-</section>
+
+    function fromScroll() {
+      // The current section is the last one whose top reached or passed the
+      // viewport top; above the first section the hero leads, so the first
+      // link wins. At the very bottom the last section is current.
+      var index = 0;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i] && sections[i].getBoundingClientRect().top <= 1) index = i;
+      }
+      var doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+        index = sections.length - 1;
+      }
+      setCurrent(index);
+    }
+
+    function fromHash() {
+      var index = ids.indexOf(location.hash.slice(1));
+      if (index >= 0) setCurrent(index);
+    }
+
+    window.addEventListener('scroll', fromScroll, { passive: true });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+    fromScroll();
+  })();
+</script>
+
+<script is:inline>
+  // Floating contact menu enhancement (MF-07, T-034): while the native
+  // <details> menu is open, Escape closes it and returns focus to the
+  // summary, and a click outside the fab closes it. Without JavaScript the
+  // native summary toggling works unchanged (NFR-03).
+  (function () {
+    var fab = document.querySelector('.contact-fab');
+    if (!fab) return;
+    var details = fab.querySelector('details');
+    var summary = fab.querySelector('summary');
+    if (!details || !summary) return;
+    document.addEventListener('click', function (event) {
+      if (!details.open) return;
+      var target = event.target;
+      if (target && target.closest && target.closest('.contact-fab')) return;
+      details.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !details.open) return;
+      details.open = false;
+      summary.focus();
+    });
+  })();
+</script>

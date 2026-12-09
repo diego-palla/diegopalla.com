@@ -1,5 +1,5 @@
 [
-  { "id": "plain-concepts-2023-11", "role": "Responsable de Ingeniería", "org": "Plain Concepts", "start": "2023-11", "location": "A Coruña" },
+  { "id": "plain-concepts-2023-11", "role": "Engineering Manager", "org": "Plain Concepts", "start": "2023-11", "location": "A Coruña" },
   { "id": "plain-concepts-2021-07", "role": "Ingeniero de Desarrollo de Software", "org": "Plain Concepts", "start": "2021-07", "location": "A Coruña", "note": "SDE track" },
   { "id": "tokiota-2018-06", "role": "Arquitecto de Desarrollo y Cloud", "org": "TOKIOTA", "start": "2018-06", "end": "2021-07", "location": "A Coruña" },
   { "id": "softtek-2017-09", "role": "Líder de Equipo", "org": "Softtek", "start": "2017-09", "end": "2018-05", "location": "A Coruña" },

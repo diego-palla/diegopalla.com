@@ -1,16 +1,23 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
-import { aboutSchema, experienceEntrySchema, projectEntrySchema } from './schemas';
+import {
+  aboutSchema,
+  experienceEntrySchema,
+  hobbiesSchema,
+  projectEntrySchema,
+  skillClusterSchema,
+} from './schemas';
 
 /**
  * Content collections for the three site languages (ADR-003).
  *
- * - `about`: one glob collection over the three `about.<lang>.md` files;
- *   the entry id is the file stem (`about.en`, `about.es`, `about.gl`).
- * - `experience-*` / `projects-*`: one collection per language, each backed
- *   by a single JSON array. The schemas are shared with the unit tests, so a
- *   file that stops matching fails both the build (gate BUILD-01) and the
- *   Vitest suite (gate UNIT-01).
+ * - `about` / `hobbies`: one glob collection each over the three
+ *   `<name>.<lang>.md` files; the entry id is the file stem
+ *   (`about.en`, `hobbies.gl`, ...).
+ * - `experience-*` / `projects-*` / `skills-*`: one collection per language,
+ *   each backed by a single JSON array. The schemas are shared with the unit
+ *   tests, so a file that stops matching fails both the build (gate
+ *   BUILD-01) and the Vitest suite (gate UNIT-01).
  */
 
 const about = defineCollection({
@@ -22,6 +29,16 @@ const about = defineCollection({
     generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   }),
   schema: aboutSchema,
+});
+
+const hobbies = defineCollection({
+  loader: glob({
+    pattern: 'hobbies.*.md',
+    base: './src/content',
+    // Same stem-based id convention as `about` ("hobbies.<lang>").
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: hobbiesSchema,
 });
 
 const experienceEn = defineCollection({
@@ -54,16 +71,35 @@ const projectsGl = defineCollection({
   schema: projectEntrySchema,
 });
 
+const skillsEn = defineCollection({
+  loader: file('src/content/skills.en.json'),
+  schema: skillClusterSchema,
+});
+
+const skillsEs = defineCollection({
+  loader: file('src/content/skills.es.json'),
+  schema: skillClusterSchema,
+});
+
+const skillsGl = defineCollection({
+  loader: file('src/content/skills.gl.json'),
+  schema: skillClusterSchema,
+});
+
 /**
- * Register the collections. Astro 5's content layer expects the `collections`
+ * Register the collections. Astro's content layer expects the `collections`
  * object as a named export of `src/content.config.ts`.
  */
 export const collections = {
   about,
+  hobbies,
   'experience-en': experienceEn,
   'experience-es': experienceEs,
   'experience-gl': experienceGl,
   'projects-en': projectsEn,
   'projects-es': projectsEs,
   'projects-gl': projectsGl,
+  'skills-en': skillsEn,
+  'skills-es': skillsEs,
+  'skills-gl': skillsGl,
 };

@@ -19,15 +19,16 @@ entire git history, not just the current tree.
 | --- | --- |
 | Name | Diego Manuel Palla Nogueira |
 | Public identity | "Diego Palla" (site byline, copyright line) |
-| Current title | SW Engineering Manager |
+| Current title | SW Engineering Manager (EN); "Engineering Manager" kept untranslated in Spanish and Galician (owner instruction, MF-07 T-036) |
 | Current company | Plain Concepts (since Nov 2023 as EM; SDE since Jul 2021) |
 | Location | A Coruña, Galicia (city level only) |
-| Professional summary | 20 years in IT (owner-approved figure, 2026-12-07; supersedes the profile's "17"); .NET architect/developer; team leadership / engineering management; Agile & Lean; DevOps/DevSecOps practices (source: the owner's LinkedIn export, 2026-12-07) |
-| Education | Universidade da Coruña — Ingeniero Técnico Informático de Sistemas (2000–2005) and Ingeniero Informático (2005–2011); Azure IoT Bootcamp (2019) |
+| Professional summary | 20 years in IT (owner-approved figure, 2026-12-07; supersedes the profile's "17"); .NET architect/developer (still cited in the detailed about copy; the MF-07 short bio drops it and mentions "SW & AI" instead — owner instruction, 2026-12-09); team leadership / engineering management; Agile & Lean; DevOps/DevSecOps practices (source: the owner's LinkedIn export, 2026-12-07) |
+| Education | Universidade da Coruña — Ingeniero Técnico Informático de Sistemas (2000–2005) and Ingeniero Informático (2005–2011). The Azure IoT Bootcamp (2019) was removed from the copy and from this allowlist in MF-07 (T-036) once no content cited it |
+| Skills & practices | The owner's MF-07 list (owner instruction recorded 2026-12-09, docs/08-tasks.md T-035), labels language-neutral and identical in the three languages: AI, SDD, DDD, Cloud, DevOps, Delivery, Expectation Management, Communication, Budget Management, Product Ownership, Business Context, Continuous Improvement, Agile, SCRUM, Lean, Feedback Culture, Clean Code, SOLID, YAGNI, Innovation |
 | Experience history | The public timeline in `05-information-architecture.md §4` (PC-Bis, Liteyca, Nextgal, MN program, SawadeeSoft, AracnoSoft, Softtek, TOKIOTA, Plain Concepts) |
 | Public projects | The projects listed in `05-information-architecture.md §5`, all already public on LinkedIn |
 | Languages | Spanish (native), Galician (native), English (full professional) |
-| Football coaching | UEFA B coach credential and youth-coach volunteer activity (public on LinkedIn) |
+| Football coaching | UEFA B coach credential and youth-coach volunteer activity (public on LinkedIn); rendered in the hobbies section since MF-07 (T-035) |
 | Photo | The owner-provided profile photo (staged at `../assets/diego-palla-profile.jpg` until MF-03 copies it in) |
 | Links | `https://es.linkedin.com/in/diegopalla` · `https://github.com/diego-palla` · Twitter/X when the handle is provided |
 | Site facts | Domain `www.diegopalla.com`; hosting on GitHub Pages |

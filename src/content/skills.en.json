@@ -1,0 +1,33 @@
+[
+  {
+    "id": "engineering-architecture",
+    "area": "skills",
+    "title": "Engineering & architecture",
+    "items": ["DDD", "SDD", "Clean Code", "SOLID", "YAGNI"]
+  },
+  {
+    "id": "platforms-ai",
+    "area": "skills",
+    "title": "Platforms & AI",
+    "items": ["AI", "Cloud", "DevOps"]
+  },
+  {
+    "id": "ways-of-working",
+    "area": "methodology",
+    "title": "Ways of working",
+    "items": ["Agile", "SCRUM", "Lean", "Delivery", "Continuous Improvement", "Feedback Culture"]
+  },
+  {
+    "id": "leadership-product",
+    "area": "methodology",
+    "title": "Leadership & product",
+    "items": [
+      "Expectation Management",
+      "Communication",
+      "Budget Management",
+      "Product Ownership",
+      "Business Context",
+      "Innovation"
+    ]
+  }
+]

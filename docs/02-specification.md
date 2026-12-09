@@ -17,10 +17,10 @@
 
 | ID | Requirement | Acceptance criteria | Gates |
 | --- | --- | --- | --- |
-| FR-01 | Single landing page with anchor sections: `#about`, `#experience`, `#projects`, `#contact` | All sections render on `/`, `/es/`, `/gl/` with an h1 + one h2 per section; anchors jump correctly | E2E-01 |
+| FR-01 | Single landing page with anchor sections: `#about`, `#skills`, `#methodology`, `#experience`, `#projects`, `#hobbies`, `#contact` (skills, methodology and hobbies added by the owner's MF-07 scope, 2026-12-09) | All sections render on `/`, `/es/`, `/gl/` with an h1 + one h2 per section; anchors jump correctly; the in-page menu links every section (MF-07) | E2E-01 |
 | FR-02 | Language switcher in the header linking the three localized routes | Switcher links resolve; current language is `aria-current`; anchors survive the switch | E2E-02 |
-| FR-03 | Experience timeline built from the approved profile facts (see `05-information-architecture.md §4`) | Every entry renders role, organization, period and location, in all three languages | E2E-01 |
-| FR-04 | Project cards from a content collection: title, description, tech, optional link | Cards render only approved projects; every external link resolves (or is a documented dead link pending review) | E2E-03 |
+| FR-03 | Experience timeline built from the approved profile facts (see `05-information-architecture.md §4`) | Every entry renders role and organization in all three languages; the three newest entries also render period and location prominently (MF-07 compresses the older entries into a compact list that shows role, organization and start) | E2E-01 |
+| FR-04 | Project cards from a content collection: title, description, tech, optional link | Approved projects render: the featured ones as cards and the rest in a compact list (MF-07 split); every external link resolves (or is a documented dead link pending review) | E2E-03 |
 | FR-05 | Contact section with external links only: LinkedIn, GitHub, Twitter/X when a handle exists | Links are absolute, `rel="me"` where applicable, and no e-mail address appears anywhere in the site output | E2E-03, CONTENT-01 |
 | FR-06 | Localized 404 page | Unknown URL returns 404 in the active language with a link home | E2E-04 |
 | FR-07 | Per-language metadata: `title`, `description`, canonical, Open Graph, `hreflang` (+ `x-default`) | Meta is present and language-correct on the three routes; sitemap lists them | SEO-01 |

@@ -1,8 +1,19 @@
 import { expect, test } from '@playwright/test';
 import { ROUTES } from './routes';
 
-/** E2E-01: every route renders all sections and anchors. */
-const SECTIONS = ['about', 'experience', 'projects', 'contact'] as const;
+/**
+ * E2E-01: every route renders all sections and anchors. MF-07 extended the
+ * landing with skills, methodology and hobbies (FR-01, owner-approved scope).
+ */
+const SECTIONS = [
+  'about',
+  'skills',
+  'methodology',
+  'experience',
+  'projects',
+  'hobbies',
+  'contact',
+] as const;
 
 for (const route of ROUTES) {
   test.describe(`landing ${route.path}`, () => {
@@ -18,7 +29,7 @@ for (const route of ROUTES) {
       await expect(page.locator('h1')).toHaveCount(1);
     });
 
-    test('renders the four sections with one h2 each', async ({ page }) => {
+    test('renders the seven sections with one h2 each', async ({ page }) => {
       for (const id of SECTIONS) {
         const section = page.locator(`section#${id}`);
         await expect(section).toHaveCount(1);

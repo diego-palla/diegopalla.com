@@ -59,3 +59,25 @@ export const projectEntrySchema = z.object({
     .optional(),
   featured: z.boolean(),
 });
+
+/**
+ * One competence cluster of `src/content/skills.<lang>.json` (MF-07, T-035).
+ * `area` routes the cluster to its section: "skills" renders in #skills,
+ * "methodology" in #methodology. `id` is the Astro `file()` loader key,
+ * identical across languages so clusters can be matched; `items` are the
+ * owner-approved, language-neutral competence labels.
+ */
+export const skillClusterSchema = z.object({
+  id: z.string().min(1),
+  area: z.enum(['skills', 'methodology']),
+  title: z.string().min(1),
+  items: z.array(z.string().min(1)).min(1),
+});
+
+/**
+ * Frontmatter of `src/content/hobbies.<lang>.md` (MF-07, T-035): the
+ * language declaration only; the Markdown body carries the hobbies copy.
+ */
+export const hobbiesSchema = z.object({
+  lang: languageSchema,
+});

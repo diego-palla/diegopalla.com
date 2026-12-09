@@ -1,0 +1,34 @@
+---
+/**
+ * Decorative diagram for the #skills section (MF-07, T-035): an abstract
+ * stack of layered rounded rectangles suggesting architecture layers.
+ *
+ * Purely ornamental: no text, no meaning conveyed except visually, hidden
+ * from assistive technology (`aria-hidden`). All fills and strokes resolve
+ * from the palette tokens in `tokens.css`, so the diagram re-skins with the
+ * theme. The intrinsic width (480) is shrunk by `svg.diagram { max-width:
+ * 100% }` on narrow viewports.
+ */
+---
+
+<svg
+  class="diagram"
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 480 240"
+  width="480"
+  height="240"
+>
+  <rect x="60" y="168" width="360" height="48" rx="12" fill="var(--color-accent-2)"></rect>
+  <rect x="90" y="116" width="300" height="44" rx="12" fill="var(--color-accent)"></rect>
+  <rect x="120" y="66" width="240" height="40" rx="12" fill="var(--color-accent-3)"></rect>
+  <rect
+    x="150"
+    y="20"
+    width="180"
+    height="36"
+    rx="12"
+    fill="var(--color-accent-soft)"
+    stroke="var(--color-border)"
+    stroke-width="2"></rect>
+</svg>

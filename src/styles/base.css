@@ -76,10 +76,23 @@ footer a,
 }
 
 /* --- Page containers ----------------------------------------------- */
+/*
+ * MF-07 (T-033): the layout widens to 72rem. The header and the footer keep
+ * their own container rules; the main column is built from `.container`
+ * blocks so the sections can paint full-bleed bands (`.band`) with the
+ * content column inside them.
+ */
 
 header,
-main,
 footer {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* The shared content column: used by the hero (as its own class) and by
+ * every section band (as the single inner wrapper). */
+.container {
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--container-padding);
@@ -181,13 +194,43 @@ main {
   padding-block: 0 var(--space-2xl);
 }
 
+/* In-page section menu (T-034): plain anchor links, >= 24x24 px targets,
+ * keyboard focusable; `aria-current` is maintained by a tiny inline script
+ * and never rendered server-side, so the menu works without JavaScript. */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-s);
+  margin-block: var(--space-m) 0;
+}
+
+.section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-inline: var(--space-3xs);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.section-nav a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.section-nav a[aria-current='true'] {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* Hero: copy plus the profile photo (FR-09); wraps below ~30rem viewports. */
 .hero {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-m) var(--space-xl);
-  margin-block: var(--space-xl);
+  margin-block: var(--space-s) var(--space-xl);
 }
 
 .hero-copy {
@@ -215,12 +258,22 @@ main {
   box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-accent);
 }
 
-/* Sections: generous rhythm, accent-free headings with a hairline rule. */
-section {
-  margin-block: var(--space-xl);
+/* Section bands (T-033): every section is a full-bleed band wrapping one
+ * inner `.container`. Bands sit flush against each other (no margin) so the
+ * alternating backgrounds read as rhythm; each paints an opaque background
+ * (`.band` = page background, `.band--tint` = tinted surface) and adjacent
+ * bands always differ. */
+section.band {
+  margin-block: 0;
+  padding-block: var(--space-xl);
+  background: var(--color-bg);
 }
 
-section h2 {
+section.band--tint {
+  background: var(--color-surface-alt);
+}
+
+section.band h2 {
   margin: 0 0 var(--space-m);
   padding-block-end: var(--space-2xs);
   border-block-end: 1px solid var(--color-border);
@@ -229,6 +282,80 @@ section h2 {
 
 #about p {
   max-width: 70ch;
+}
+
+/* Subsection titles introduce the compressed halves of a section
+ * (earlier roles, more projects). */
+.subsection-title {
+  margin: var(--space-l) 0 var(--space-2xs);
+  font-size: var(--font-size-md);
+}
+
+/* Compact rows (T-033): de-emphasized single-line entries rendered in the
+ * muted color; they may span the full container width responsively. */
+.compact-list {
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compact-list .compact-row {
+  padding-block: var(--space-3xs);
+  color: var(--color-text-muted);
+  overflow-wrap: break-word;
+}
+
+.compact-list .compact-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.compact-sep {
+  padding-inline: var(--space-3xs);
+}
+
+/* Skill and methodology clusters (T-035): responsive card-free grid with the
+ * cluster title in the secondary accent. */
+.cluster-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cluster {
+  min-width: 0;
+}
+
+.cluster-title {
+  margin: 0 0 var(--space-2xs);
+  color: var(--color-accent-2);
+  font-size: var(--font-size-md);
+}
+
+.cluster-items {
+  margin: 0;
+  padding-inline-start: var(--space-m);
+}
+
+.cluster-items li {
+  margin-block-end: var(--space-3xs);
+}
+
+.cluster-items li:last-child {
+  margin-block-end: 0;
+}
+
+/* Decorative diagrams (T-035): inline SVGs, no text, colors from the palette
+ * tokens; fixed intrinsic size shrunk by the container. */
+svg.diagram {
+  display: block;
+  margin-block: var(--space-l) 0;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Timeline: hairline rule with accent dots; one entry per role. */
@@ -257,7 +384,9 @@ section h2 {
   inline-size: 0.85rem;
   border-radius: 50%;
   background: var(--color-accent);
-  box-shadow: 0 0 0 2px var(--color-bg);
+  /* The timeline lives on the tinted #experience band; the halo masks the
+   * rule behind the dot in the band's own color. */
+  box-shadow: 0 0 0 2px var(--color-surface-alt);
 }
 
 .timeline h3 {
@@ -282,16 +411,13 @@ section h2 {
   margin-block-start: var(--space-3xs);
 }
 
-/* Projects: responsive card grid that collapses to one column on phones. */
-#projects {
+/* Projects (T-033): the three featured engagements stay responsive cards;
+ * the five remaining projects render as compact rows below. */
+.project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--space-m);
   align-items: start;
-}
-
-#projects h2 {
-  grid-column: 1 / -1;
 }
 
 .project-card {
@@ -348,6 +474,60 @@ section h2 {
   margin: var(--space-s) 0 0;
   padding: 0;
   list-style: none;
+}
+
+/* Floating contact menu (T-034): a native <details> disclosure anchored in
+ * the bottom viewport corner. Closed by default; without JavaScript the
+ * summary toggles it natively, and the panel renders ABOVE the button
+ * (column-reverse) so the open menu never covers its own control. */
+.contact-fab {
+  position: fixed;
+  bottom: var(--space-m);
+  inset-inline-end: var(--space-m);
+}
+
+.contact-fab__details {
+  /* column-reverse renders the panel above the summary; the default
+   * `stretch` alignment is load-bearing: it keeps the closed panel links
+   * laid out with real (>= 24px) boxes, so target-size probes measure the
+   * actual control size. */
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.contact-fab summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: var(--space-2xs) var(--space-s);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.contact-fab summary:hover {
+  text-decoration: underline;
+}
+
+.contact-fab__panel {
+  display: flex;
+  flex-direction: column;
+  margin-block-end: var(--space-2xs);
+  max-width: 16rem;
+  padding: var(--space-2xs) var(--space-s);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+}
+
+.contact-fab__panel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 /* --- Footer ---------------------------------------------------------- */
