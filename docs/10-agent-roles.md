@@ -74,6 +74,7 @@
 | MF-05 | DevOps + QA | Production deploy + DNS runbook + production verification |
 | MF-06 | QA + Implementer (+ DevOps for the production redeploy) | Astro 7 upgrade with the full gate suite green |
 | MF-07 | QA + Implementer | Palette (and theme mechanism if separate themes win) with contrast, axe and visual gates |
+| MF-08 | QA + Implementer + DevOps | Staging repository, deploy workflow, staging mode, runbook |
 
 ## 4. File ownership (avoids conflicts)
 

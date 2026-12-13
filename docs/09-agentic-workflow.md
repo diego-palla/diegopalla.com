@@ -56,12 +56,13 @@ MF-xx — <name>
 | MF-05 | Deploy and DNS | T-022…T-024 | Production site + domain cutover | All gates against production, CONTENT-01 |
 | MF-06 | Astro 7 upgrade | T-026…T-029 | Astro 7 with the full gate suite green again and production redeployed | BUILD-01, UNIT-01, E2E, A11Y-01, LH-01, SEO-01, CONTENT-01 |
 | MF-07 | Design polish: palette, layout and sections | T-030…T-037 | Owner-approved palette, wider responsive layout, differentiated sections, navigation + floating contact menu, skills/hobbies sections, copy refinements | BUILD-01, E2E, A11Y-01, LH-01, CONTENT-01 |
+| MF-08 | Staging environment | T-023…T-027 | webstg.diegopalla.com with banner + noindex, deployed from the staging branch | BUILD-01, E2E, LANG-01, CONTENT-01 |
 
 ## 6. Micro-phase dependencies
 
 ```mermaid
 flowchart LR
-  MF01 --> MF02 --> MF03 --> MF04 --> MF05 --> MF06 --> MF07
+  MF01 --> MF02 --> MF03 --> MF04 --> MF05 --> MF06 --> MF07 --> MF08
 ```
 
 MF-03 and MF-04 may swap order **only** with explicit user approval (see

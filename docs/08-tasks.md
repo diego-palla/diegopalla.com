@@ -96,6 +96,16 @@
 | T-036 | Copy refinements: keep "Engineering Manager" in Spanish and Galician (do not translate it to "Responsable de Ingeniería" / "Responsable de Enxeñaría"); the short description drops ".NET architect" and mentions "SW & AI" somewhere; drop the Azure IoT Bootcamp (2019) from the education/about copy and from the allowlist of `04` once no content cites it. | Owner approves the copy in the three languages | FR-03 |
 | T-037 | Visual verification and owner sign-off: screenshots per theme and route, Lighthouse and axe re-run, decisions recorded in `progress.md`. | All gates green; owner accepts the look | NFR-02 |
 
+## MF-08 - Staging environment
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-023 | Create the public staging repository `diego-palla/webstg.diegopalla.com` with Pages enabled and set the custom domain `webstg.diegopalla.com` (owner-confirmed creation); the owner adds the DNS record (`webstg` CNAME to `diego-palla.github.io`) | Repository exists; `https://webstg.diegopalla.com` resolves | ADR-006 |
+| T-024 | Staging deploy workflow in the staging repo: manual dispatch (plus an optional daily schedule), plain `git clone` of the `staging` branch (no cross-repo secret), build, `robots.txt` with `Disallow: /`, artifact with the `CNAME`, deploy to its own Pages | A dispatch deploys the staging branch without touching production | ADR-006, NFR-03 |
+| T-025 | Staging mode in the site code: `PUBLIC_STAGING=true` renders the STAGING banner and the `noindex` meta on every route, with E2E coverage on a staging build; production builds are unchanged | Staging E2E green; production E2E still 204/204 | FR-07, NFR-03 |
+| T-026 | `staging` branch convention in the main repo (created from `master`, manual updates) and the staging runbook in `11-infrastructure.md §6` | The runbook explains how to update and deploy staging | ADR-006 |
+| T-027 | Verification: the staging URL serves the site with banner + noindex, production unaffected, language guard and content audit clean | All checks documented in `progress.md` | `06-test-plan.md` |
+
 **Status (2026-12-09, executed and green; owner review rides with the closure PR):**
 
 - [x] T-030 — Palette proposal resolved non-interactively to **model (a) mixed accents** (decision log + ADR-005 amendment): the Atlantic green stays primary, a purple (`--color-accent-2`) joins as text-safe secondary emphasis, and lavender (`--color-accent-3`) plus a green tint (`--color-accent-soft`) are decorative-only; both models are documented in ADR-005 and the measured per-token contrast table lives in `tokens.css` (lowest pair 5.21:1, light accent on surface-alt). Model (b) stays available as a future ADR-level re-skin. The owner's approval is the closure-PR merge (progress.md pending point 18).

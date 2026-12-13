@@ -74,3 +74,23 @@ gh workflow run agentic.yml --repo diego-palla/agentic-runner \
 Equivalent web form: Actions -> Agentic Runner -> Run workflow with `target_repo=diego-palla/diegopalla.com`, `mf=MF-01`, `profile=go`, `confirm=false`.
 
 **Status (2026-12-07): verified.** `TARGET_PAT` has access to the repository, the Go subscription is active and the safe no-op dispatch succeeded (2026-12-07; see the `Agentic Runner` workflow history in `diego-palla/agentic-runner`): checkout, protected paths resolved, image and profile verified; no micro-phase run and no PR, as expected with `confirm=false`. Real MFs can be dispatched from now on; the runner opens `agent/<mf>-<run_id>` pull requests and never pushes to `master`.
+
+## 6. Staging environment (MF-08)
+
+| Piece | Choice |
+| --- | --- |
+| URL | https://webstg.diegopalla.com |
+| Hosting | Second GitHub Pages site from the public repo `diego-palla/webstg.diegopalla.com` |
+| DNS | CNAME `webstg` -> `diego-palla.github.io` (owner-executed) |
+| Source | The `staging` branch of `diego-palla/diegopalla.com` (manual updates) |
+| Deploy | Workflow in the staging repo: plain `git clone` of the staging branch (no cross-repo token), build with `PUBLIC_STAGING=true`, `robots.txt` replaced with `Disallow: /`, artifact with the `CNAME`, deploy to its own Pages |
+| Noindex | `noindex` meta + staging robots.txt + the STAGING banner |
+| Production | Untouched: the staging workflow never deploys to the production site |
+
+Staging runbook (T-026):
+
+```sh
+# in diegopalla.com, update the staging branch from master
+git checkout staging && git merge master && git push
+# deploy: Actions -> Deploy staging -> Run workflow (in webstg.diegopalla.com)
+```
