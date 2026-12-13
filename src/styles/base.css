@@ -558,3 +558,23 @@ footer p {
   margin: 0 0 var(--space-s);
   max-width: 60ch;
 }
+
+/* Staging banner (MF-08, ADR-006): rendered only when PUBLIC_STAGING=true.
+   The inverted pairing keeps AA contrast in both themes: the page background
+   over the purple accent (light #faf9f7 on #5b3fa8, dark #10181c on #b8a1ec). */
+.staging-banner {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  padding: var(--space-3xs) var(--space-s);
+  background: var(--color-accent-2);
+  color: var(--color-bg);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+body.is-staging {
+  padding-top: 2rem;
+}

@@ -47,5 +47,10 @@ for (const route of ROUTES) {
       await page.goto(`${route.path}#experience`);
       await expect(page.locator('#experience')).toBeInViewport();
     });
+
+    test('has no staging banner and is indexable', async ({ page }) => {
+      await expect(page.locator('.staging-banner')).toHaveCount(0);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    });
   });
 }
