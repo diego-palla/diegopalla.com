@@ -14,3 +14,4 @@
 - Local commit identity: the owner's, configured only in the local repo (never committed to the tree). Every change lands through a **pull request** (never a direct push to `master`); the owner merges.
 - The ADRs (`docs/adr/`) are frozen decisions. If a finding changes one, stop, propose the change and wait for approval.
 - MF execution is local-first. The NAS agentic runner (`agentic-runner` repository) may execute MFs later, when credits allow; nothing in this repo may depend on it.
+- **Documentation stays current:** every change to scope, decisions, gates, tasks or project state updates the affected `docs/` files (including `progress.md`) in the same pull request. Stale documentation is a defect.
