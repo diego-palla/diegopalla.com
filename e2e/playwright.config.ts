@@ -12,6 +12,9 @@ const PORT = 4321;
  */
 export default defineConfig({
   testDir: '.',
+  // The staging-mode spec runs with its own config (playwright.staging.config.ts)
+  // because it needs a build with PUBLIC_STAGING=true (MF-08).
+  testIgnore: /staging\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

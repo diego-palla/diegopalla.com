@@ -124,3 +124,9 @@ jobs:
       - name: Playwright E2E and axe
         if: steps.changes.outputs.code == 'true'
         run: npm run test:e2e
+
+      # MF-08 (ADR-006): the staging build shows the banner and noindex; it must
+      # never leak into the production build asserted above.
+      - name: Playwright staging mode
+        if: steps.changes.outputs.code == 'true'
+        run: npm run test:e2e:staging

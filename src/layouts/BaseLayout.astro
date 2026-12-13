@@ -30,6 +30,11 @@ interface Props {
 const { lang, title, description, canonicalPath } = Astro.props;
 const dict = dictionaries[lang];
 
+// Staging mode (MF-08, ADR-006): the staging deployment builds with
+// PUBLIC_STAGING=true, which adds the STAGING banner and a noindex directive.
+// Production builds never set it, so nothing changes there.
+const isStaging = import.meta.env.PUBLIC_STAGING === 'true';
+
 const site = Astro.site;
 if (!site) {
   throw new Error('The astro.config "site" option is required for canonical and hreflang URLs.');
@@ -61,6 +66,7 @@ const copyright = dict.footer.copyright.replace('{year}', String(new Date().getF
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {isStaging && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href={publicAssetPath('favicon.svg')} />
     <link rel="icon" type="image/png" sizes="192x192" href={publicAssetPath('favicon-192.png')} />
     <link rel="apple-touch-icon" href={publicAssetPath('apple-touch-icon.png')} />
@@ -118,7 +124,8 @@ const copyright = dict.footer.copyright.replace('{year}', String(new Date().getF
       });
     </script>
   </head>
-  <body>
+  <body class:list={[{ 'is-staging': isStaging }]}>
+    {isStaging && <div class="staging-banner" role="note">STAGING</div>}
     <a class="skip-link" href="#main">{dict.skipToContent}</a>
     <header>
       <div class="identity">

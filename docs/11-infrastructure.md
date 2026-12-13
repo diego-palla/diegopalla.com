@@ -83,7 +83,7 @@ Equivalent web form: Actions -> Agentic Runner -> Run workflow with `target_repo
 | Hosting | Second GitHub Pages site from the public repo `diego-palla/webstg.diegopalla.com` |
 | DNS | CNAME `webstg` -> `diego-palla.github.io` (owner-executed) |
 | Source | The `staging` branch of `diego-palla/diegopalla.com` (manual updates) |
-| Deploy | Workflow in the staging repo: plain `git clone` of the staging branch (no cross-repo token), build with `PUBLIC_STAGING=true`, `robots.txt` replaced with `Disallow: /`, artifact with the `CNAME`, deploy to its own Pages |
+| Deploy | Workflow in the staging repo: plain `git clone` of the staging branch (no cross-repo token), build with `PUBLIC_STAGING=true`, `robots.txt` replaced with `Disallow: /`, deploy to its own Pages (the custom domain is configured in the staging repo Settings, not via an artifact `CNAME`) |
 | Noindex | `noindex` meta + staging robots.txt + the STAGING banner |
 | Production | Untouched: the staging workflow never deploys to the production site |
 
