@@ -18,6 +18,7 @@ its gates are green and the user approves it.
 6. **Decisions:** if a finding changes an ADR or the spec, stop, propose the change and wait for explicit approval.
 7. **State:** when done, update `docs/progress.md` with date, gates run and result. Mark tasks `[x]` in `08-tasks.md` **only** if the acceptance criterion and its gate are green.
 8. **Report:** at the end of each MF deliver: what was done, what was verified, what remains pending and the next suggested command.
+9. **Documentation stays current:** any change to scope, decisions, gates, tasks or project state updates the affected `docs/` files (including `progress.md`) in the same pull request. Stale documentation is a defect.
 
 ## 3. Request template (user → agent)
 
