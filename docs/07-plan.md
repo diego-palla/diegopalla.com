@@ -38,7 +38,7 @@ in `progress.md`).
 
 Blog with RSS · self-hosted analytics · Twitter/X link (when the handle exists) ·
 CV PDF · name-only references to private projects (pending approval) · design
-re-skin using variants B/C from ADR-005 · NAS agentic runner integration.
+re-skin using variants B/C from ADR-005.
 
 ## 3. Micro-phase dependencies
 
