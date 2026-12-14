@@ -40,11 +40,13 @@ Repeated each MF that touches markup (recorded in the MF report):
 
 ## 4. CI wiring
 
-- **`ci.yml`** (DevOps, MF-01): on push/PR to `master` - `npm ci`, BUILD-01, LANG-01, UNIT-01 (from MF-02), Playwright + axe (from MF-04), on GitHub-hosted `ubuntu-latest` with Node 22. Change-aware: when a push/PR only touches docs, ADRs or other non-code files, the build steps are skipped but **LANG-01 always runs** (the job always reports, because `Build and language gates` is a required check on `master`).
-- **`deploy-pages.yml`** (DevOps, MF-01 skeleton, production in MF-05): builds and publishes the Pages artifact after the CI gates pass.
+- **`ci.yml`** (DevOps, MF-01): on push/PR to `master` and `staging` (staging-first delivery, MF-09) - `npm ci`, BUILD-01, LANG-01, UNIT-01 (from MF-02), Playwright + axe (from MF-04), on GitHub-hosted `ubuntu-latest` with Node 22. Change-aware: when a push/PR only touches docs, ADRs or other non-code files, the build steps are skipped but **LANG-01 always runs** (the job always reports, because `Build and language gates` is a required check on both protected branches).
+- **`deploy-pages.yml`** (DevOps, MF-01 skeleton, production in MF-05): builds and publishes the production Pages artifact from `master` after the CI gates pass.
+- **`deploy-staging.yml`** (MF-09): on every push to `staging`, dispatches the staging site deploy (the staging repository publishes the branch; ADR-006/ADR-007).
+- **`promote.yml`** / **`revert-staging.yml`** (MF-09, manual): promote the `staging` head to `master` through a PR, or open a revert PR back to `staging` (ADR-007; runbooks in `11-infrastructure.md §7`).
 - **`lighthouse.yml`** (MF-04, **manual only**): `workflow_dispatch` pipeline that runs `scripts/lighthouse-gate.mjs` against the local preview (default) or a deployed URL. LH-01 is not enforced on every push by owner decision (2026-12-08).
 - Lighthouse runs against the preview deployment or the local production build; the scores are recorded in the MF report (LH-01 is a gate from MF-04).
-- No secrets exist in this repository; CI must never introduce one (CONTENT-01).
+- No secret value lives in this repository; the only Actions secret is `STAGING_DEPLOY_TOKEN`, referenced by name and documented in `04 §4` and `11 §7` (CONTENT-01).
 
 ## 5. Definition of "site done" (MF-05 exit)
 
