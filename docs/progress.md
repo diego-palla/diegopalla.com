@@ -14,6 +14,7 @@
 | MF-06 | Astro 7 upgrade | [x] | 2026-12-09 | BUILD-01 ✅ · UNIT-01 ✅ (34/34) · E2E ✅ (97/97) · A11Y-01 ✅ · LH-01 ✅ (manual pipeline on the branch: 100×4 on the three routes) · SEO-01 ✅ · LANG-01 ✅ · CONTENT-01 ✅ (`SECRET_SCAN=CLEAN` · `CONTENT_SCAN=CLEAN`) · npm audit ✅ (0 vulnerabilities) | T-026…T-028 done; Astro 7.4.x, the language-server override removed and the Zod 4 deprecations fixed; T-029 (production redeploy + re-verify) follows the merge |
 | MF-07 | Design polish: palette, layout and sections | [x] | 2026-12-09 | BUILD-01 ✅ · UNIT-01 ✅ (59/59) · E2E ✅ (204/204: 97 pre-existing + 107 MF-07, red-first 106 failed) · A11Y-01 ✅ (axe 0 violations at any impact × 3 routes) · LH-01 ✅ (≥ 93…100 per category per route; recorded 100·100·100·100, 99–100·100·100·100, 93–98·100·100·100 across runs) · SEO-01 ✅ (sitemap/robots/OG/canonical unchanged and green) · LANG-01 ✅ · CONTENT-01 ✅ (`SECRET_SCAN=CLEAN` · `CONTENT_SCAN=CLEAN`) | T-030…T-037 done; palette model (a) mixed accents (ADR-005 amendment rides with the closure PR — pending point 18); owner visual/copy review rides with the closure PR (T-037's recorded sign-off channel) |
 | MF-08 | Staging environment | [x] | 2026-12-14 | BUILD-01 ✅ · E2E ✅ (production 207/207 + staging 6/6) · LANG-01 ✅ · CONTENT-01 ✅ (`SECRET_SCAN=CLEAN` · `CONTENT_SCAN=CLEAN`) | T-023…T-027 done: staging at https://webstg.diegopalla.com (second Pages repo, custom domain, Enforce HTTPS), deployed manually from the staging branch with the STAGING banner and noindex; production unaffected |
+| MF-09 | Staging-first delivery workflow | [ ] | — | — | Planned 2026-12-14: automatic PRs target staging, staging auto-deploys on merge, a promote action moves it to production and completed staging PRs can be reverted (ADR-007); open choices in 08-tasks T-028…T-030 |
 
 ## MF-01 gate evidence (2026-12-07)
 
@@ -186,6 +187,7 @@ orchestrator's own runs on the final tree:
 | 2026-12-09 (MF-07) | T-037 evidence: six full-page screenshots committed under `docs/reviews/mf-07/` (~3.1 MB, allowlisted content only); the orchestrator's model variant cannot ingest images, so the visual acceptance belongs to the owner at PR review — by design, T-037's sign-off channel |
 | 2026-12-14 | MF-08 (staging environment) added: second GitHub Pages repo with the subdomain webstg.diegopalla.com, manual staging branch, public with noindex and a STAGING banner (ADR-006) |
 | 2026-12-14 (MF-08) | Staging live at https://webstg.diegopalla.com (second Pages repo, manual `staging` branch, STAGING banner + noindex, zero cross-repo secrets); DNS executed by the owner and Enforce HTTPS enabled |
+| 2026-12-14 | MF-09 (staging-first delivery) added: automatic PRs target staging, every staging merge deploys staging, an explicit promote action moves it to production, and completed staging PRs can be reverted (ADR-007) |
 
 ## Pending points for user review
 

@@ -106,6 +106,16 @@
 | T-026 | `staging` branch convention in the main repo (created from `master`, manual updates) and the staging runbook in `11-infrastructure.md §6` | The runbook explains how to update and deploy staging | ADR-006 |
 | T-027 | Verification: the staging URL serves the site with banner + noindex, production unaffected, language guard and content audit clean | All checks documented in `progress.md` | `06-test-plan.md` |
 
+## MF-09 - Staging-first delivery workflow
+
+| ID | Task | Acceptance criterion | Trace |
+| --- | --- | --- | --- |
+| T-028 | `staging` becomes the default branch; the ruleset targets `refs/heads/master` and `refs/heads/staging` explicitly (PR + `Build and language gates` on both) | An agent PR opens against `staging`; both branches are protected | ADR-007 |
+| T-029 | Staging auto-deploy on every merge into `staging`: a workflow in the main repo dispatches the staging site deploy with a fine-grained token stored as an Actions secret (scope and policy documented in `04`/`11`) | Merging a PR into `staging` updates https://webstg.diegopalla.com within minutes | ADR-006, ADR-007 |
+| T-030 | `promote` action (`workflow_dispatch`): with confirmation, open/merge the `staging` -> `master` PR after the required check using the same token, so the production deploy triggers; explicit `deploy-pages.yml` dispatch as a fallback | A dispatch promotes the current staging head to production | ADR-007 |
+| T-031 | Revert flow for completed staging PRs: documented GitHub revert PRs (target `staging`, redeploy) and verified once; optional `revert` workflow with the PR number as input | Reverting a merged staging PR restores the previous staging site | ADR-007 |
+| T-032 | End-to-end verification: agent PR -> staging -> staging site -> revert -> staging site -> promote -> production; update `11-infrastructure.md` and `progress.md` | The whole cycle is recorded step by step | `06-test-plan.md` |
+
 **Status (2026-12-09, executed and green; owner review rides with the closure PR):**
 
 - [x] T-030 — Palette proposal resolved non-interactively to **model (a) mixed accents** (decision log + ADR-005 amendment): the Atlantic green stays primary, a purple (`--color-accent-2`) joins as text-safe secondary emphasis, and lavender (`--color-accent-3`) plus a green tint (`--color-accent-soft`) are decorative-only; both models are documented in ADR-005 and the measured per-token contrast table lives in `tokens.css` (lowest pair 5.21:1, light accent on surface-alt). Model (b) stays available as a future ADR-level re-skin. The owner's approval is the closure-PR merge (progress.md pending point 18).
