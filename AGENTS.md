@@ -15,3 +15,5 @@
 - The ADRs (`docs/adr/`) are frozen decisions. If a finding changes one, stop, propose the change and wait for approval.
 - MF execution is local-first. The NAS agentic runner (`agentic-runner` repository) may execute MFs later, when credits allow; nothing in this repo may depend on it.
 - **Documentation stays current:** every change to scope, decisions, gates, tasks or project state updates the affected `docs/` files (including `progress.md`) in the same pull request. Stale documentation is a defect.
+
+- Keep `.agentic-runner.json` current: declare the services the test suite needs (`services`) and the paths agents must not modify (`protected_paths`) in the same change that adds or removes them.
