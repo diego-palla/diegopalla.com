@@ -10,12 +10,12 @@
 
 | Piece | Choice |
 | --- | --- |
-| Repository | `github.com/diego-palla/diegopalla.com` — **public**, branch `master` |
+| Repository | `github.com/diego-palla/diegopalla.com` — **public**; `master` is production and `staging` is integration (staging-first delivery, §7; `staging` becomes the default branch once the owner applies the MF-09 settings) |
 | CI | GitHub Actions on **GitHub-hosted** `ubuntu-latest`, Node 22 (free for public repos; no NAS runner needed for CI) |
 | Hosting | GitHub Pages, published by Actions from `dist/` |
 | Certificate | Let's Encrypt, issued by GitHub after the custom domain resolves; **Enforce HTTPS** enabled manually |
 | Domain | `diegopalla.com` at a third-party registrar; DNS managed by the owner in the registrar's panel (renewal covered via the owner's private notes) |
-| Secrets | **None.** The repository has no secrets, no SOPS, no environments — by design (public repo) |
+| Secrets | **One Actions secret by name only:** `STAGING_DEPLOY_TOKEN` (§7, MF-09). No SOPS, no environments; the value never enters the repository (public repo) |
 | Agentic runner | Local by default; the NAS `agentic-runner` is registered and verified in MF-01 (T-025) as the multi-project pilot (safe no-op dispatch green, 2026-12-07) |
 
 ## 2. DNS records to set at the registrar (executed by the user, MF-05)
@@ -94,3 +94,90 @@ Staging runbook (T-026):
 git checkout staging && git merge master && git push
 # deploy: Actions -> Deploy staging -> Run workflow (in webstg.diegopalla.com)
 ```
+
+Since MF-09 the deploy is automatic: a push to `staging` dispatches it (§7).
+
+## 7. Staging-first delivery workflow (MF-09)
+
+Approved model: ADR-007. `staging` is the integration point; production only
+receives promoted merges.
+
+| Piece | Choice |
+| --- | --- |
+| Default branch | `staging` (repository setting, owner-executed; `agentic-runner` PRs target the default branch, so no runner change is needed) |
+| Production | `master`, fed only by promoted `staging` merges |
+| Protection | The ruleset targets `refs/heads/master` and `refs/heads/staging` **explicitly** (not `~DEFAULT_BRANCH`): pull request + the required check `Build and language gates` on both |
+| CI | `.github/workflows/ci.yml` runs on push and pull requests for `master` **and** `staging` |
+| Integration deploy | `.github/workflows/deploy-staging.yml`: on every push to `staging` it dispatches the staging site deploy in `diego-palla/webstg.diegopalla.com` (that repository clones the branch and publishes it, §6) |
+| Promotion | `.github/workflows/promote.yml` (manual, confirmed): opens or reuses the `staging` -> `master` PR, waits for its checks and merges it; the push to `master` triggers the production deploy |
+| Revert | `.github/workflows/revert-staging.yml` (manual, PR number) or the GitHub UI revert: the revert PR targets `staging`, and merging it redeploys staging |
+| Production deploy | `.github/workflows/deploy-pages.yml` stays `master`-only |
+
+### The Actions secret `STAGING_DEPLOY_TOKEN`
+
+The first secret of this repository (ADR-007 decision 2): a **fine-grained
+personal access token** created by the owner and stored as the Actions secret
+`STAGING_DEPLOY_TOKEN`. Only its name and scope are published
+(`04-content-and-data-policy.md §4`); its value never enters the repository,
+the logs or the docs.
+
+| Repository | Permissions |
+| --- | --- |
+| `diego-palla/diegopalla.com` | Contents: read/write · Pull requests: read/write · Actions: read/write (fallback `deploy-pages.yml` dispatch) |
+| `diego-palla/webstg.diegopalla.com` | Actions: read/write (dispatch its deploy workflow) |
+
+The owner sets the expiry and rotates the token by replacing the secret value;
+no workflow change is needed.
+
+### Owner runbook (one-time, in this order)
+
+1. Merge the MF-09 pull request into `master` (the workflows and this runbook land there first).
+2. Create the fine-grained token with the scopes above and store it as
+   Settings -> Secrets and variables -> Actions -> `STAGING_DEPLOY_TOKEN`.
+3. Sync the integration branch:
+   `git checkout staging && git merge master && git push origin staging`.
+4. Settings -> General -> Default branch -> `staging`.
+5. Settings -> Rules -> Rulesets: edit the `master` ruleset so it targets
+   `refs/heads/master` and `refs/heads/staging` explicitly (keep the
+   pull-request rule and the required `Build and language gates` check).
+6. Confirm the staging repository's deploy workflow file (`deploy.yml`
+   assumed, display name "Deploy staging"); if it differs, dispatch with
+   `-f staging_workflow=<file>`.
+
+### Promotion runbook
+
+```sh
+# promote the current staging head to production
+gh workflow run promote.yml -f confirm=true
+
+# fallback: force the production deploy if its push event was ever suppressed
+gh workflow run promote.yml -f confirm=true -f force_deploy=true
+```
+
+The promotion merges with a merge commit after the required check, so `master`
+keeps the promotion log.
+
+### Revert runbook
+
+```sh
+# revert a merged staging PR: opens a revert PR against staging
+gh workflow run revert-staging.yml -f pr=123
+# review and merge the revert PR it opens (base staging): staging redeploys
+```
+
+GitHub UI alternative: open the merged PR -> Revert -> the revert PR targets
+`staging` -> merge it. Conflicts are resolved by hand on the revert branch.
+One revert per PR: the workflow fails if `revert/pr-<n>` or its pull request
+already exists (delete them first, or use the UI flow).
+
+### End-to-end verification (T-032, owner-executed once the settings are live)
+
+1. Open a trivial agent PR: it targets `staging`.
+2. Merge it: `deploy-staging.yml` runs and https://webstg.diegopalla.com changes
+   within minutes.
+3. Revert it: the revert PR targets `staging`; merge it and the staging site
+   returns to the previous state.
+4. Promote: the `staging` -> `master` PR opens, passes the check and merges; the
+   production deploy runs and https://www.diegopalla.com shows the change.
+
+Record the run URLs in `docs/progress.md` (pending point).
