@@ -20,18 +20,20 @@ staging. A completed change that does not convince him must be revertible.
 - `master` only receives promoted merges; the protection baseline extends to
   `staging` (pull request + CI check required).
 
-## Open implementation choices (tracked in MF-09)
+## Decisions (owner, 2026-12-14)
 
-1. How automatic PRs target `staging`: a `base_branch` input in `agentic-runner`
-   (change in the other project) or making `staging` the repository default
-   branch (no runner change, but it moves the ruleset's default-branch target
-   and the clone default).
-2. How a push to `staging` triggers the staging site deploy (the staging site
-   lives in another repository): a fine-grained token as an Actions secret
-   (first secret of this repository - needs a policy update) versus a scheduled
-   refresh (no secret, not immediate).
-3. How the `promote` action makes the production deploy run, given that pushes
-   made with `GITHUB_TOKEN` do not trigger other workflows.
+1. **`staging` becomes the repository default branch.** The ruleset must then
+   target `refs/heads/master` and `refs/heads/staging` explicitly (not
+   `~DEFAULT_BRANCH`) so production keeps its protection. `agentic-runner` PRs
+   target the default branch, so no runner change is needed.
+2. **Cross-repository deploy trigger with a fine-grained token** (no scheduled
+   refresh): the token is stored as an Actions secret and dispatches the
+   staging site deploy after every merge into `staging`. It is the first secret
+   of this repository: `04` and `11` must document it and its scope.
+3. **Promotion reuses that token**: the action opens/merges the `staging` ->
+   `master` PR after the required check, so the resulting push is
+   user-attributed and triggers the production deploy. Fallback if the event is
+   ever suppressed: dispatch `deploy-pages.yml` explicitly (`actions: write`).
 
 ## Consequences
 

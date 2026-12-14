@@ -110,9 +110,9 @@
 
 | ID | Task | Acceptance criterion | Trace |
 | --- | --- | --- | --- |
-| T-028 | Automatic PRs target `staging`: decide and apply the mechanism (`base_branch` input in `agentic-runner` vs `staging` as the repository default branch), and extend the protection baseline to `staging` (pull request + `Build and language gates`) | An agent PR opens against `staging`; the ruleset covers both branches | ADR-007 |
-| T-029 | Staging auto-deploy on every merge into `staging`: trigger the staging site deploy from the main repo (fine-grained token as an Actions secret, with the data policy and ADR updated) or document a scheduled alternative | Merging a PR into `staging` updates https://webstg.diegopalla.com within minutes | ADR-006, ADR-007 |
-| T-030 | `promote` action (`workflow_dispatch`): with confirmation, merge `staging` into `master` through a PR and ensure the production deploy runs (accounting for the `GITHUB_TOKEN` event suppression) | A dispatch promotes the current staging head to production | ADR-007 |
+| T-028 | `staging` becomes the default branch; the ruleset targets `refs/heads/master` and `refs/heads/staging` explicitly (PR + `Build and language gates` on both) | An agent PR opens against `staging`; both branches are protected | ADR-007 |
+| T-029 | Staging auto-deploy on every merge into `staging`: a workflow in the main repo dispatches the staging site deploy with a fine-grained token stored as an Actions secret (scope and policy documented in `04`/`11`) | Merging a PR into `staging` updates https://webstg.diegopalla.com within minutes | ADR-006, ADR-007 |
+| T-030 | `promote` action (`workflow_dispatch`): with confirmation, open/merge the `staging` -> `master` PR after the required check using the same token, so the production deploy triggers; explicit `deploy-pages.yml` dispatch as a fallback | A dispatch promotes the current staging head to production | ADR-007 |
 | T-031 | Revert flow for completed staging PRs: documented GitHub revert PRs (target `staging`, redeploy) and verified once; optional `revert` workflow with the PR number as input | Reverting a merged staging PR restores the previous staging site | ADR-007 |
 | T-032 | End-to-end verification: agent PR -> staging -> staging site -> revert -> staging site -> promote -> production; update `11-infrastructure.md` and `progress.md` | The whole cycle is recorded step by step | `06-test-plan.md` |
 
