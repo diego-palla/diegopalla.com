@@ -1,0 +1,37 @@
+# Dispatches the staging site deployment after every merge into `staging`.
+# The staging site lives in its own repository (ADR-006), so a fine-grained
+# token (STAGING_DEPLOY_TOKEN Actions secret) is the only cross-repo credential.
+# Its scope is documented in docs/04-content-and-data-policy.md and
+# docs/11-infrastructure.md.
+
+name: Deploy staging
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+    inputs:
+      workflow_file:
+        description: Workflow file to dispatch in the staging repository
+        required: false
+        default: deploy.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: true
+
+jobs:
+  dispatch:
+    name: Dispatch the staging deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the staging site workflow
+        env:
+          GH_TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
+        run: |
+          gh workflow run "${{ inputs.workflow_file || 'deploy.yml' }}" \
+            --repo diego-palla/webstg.diegopalla.com \
+            --ref main
