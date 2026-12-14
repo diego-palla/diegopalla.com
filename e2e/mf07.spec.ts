@@ -1155,5 +1155,5 @@ for (const route of ROUTES.filter((candidate) => candidate.lang !== 'en')) {
 
 test('the English header role is unchanged', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.identity-role')).toHaveText('SW Engineering Manager');
+  await expect(page.locator('.identity-role')).toHaveText('SW & AI Engineering Manager');
 });

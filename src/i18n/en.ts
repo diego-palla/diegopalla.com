@@ -19,7 +19,7 @@ export const en = {
   skipToContent: 'Skip to content',
   header: {
     name: 'Diego Palla',
-    role: 'SW Engineering Manager',
+    role: 'SW & AI Engineering Manager',
   },
   language: {
     navLabel: 'Languages',
