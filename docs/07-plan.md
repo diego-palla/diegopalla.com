@@ -34,6 +34,7 @@ in `progress.md`).
 | MF-06 | Astro 7 upgrade | Astro 7 installed, audit clean, full gate suite green, production redeployed | BUILD-01, UNIT-01, E2E-01…04, A11Y-01, LH-01, SEO-01, CONTENT-01 |
 | MF-07 | Design polish: palette, layout and sections | Owner-approved palette, wider responsive layout, differentiated sections, in-page navigation + floating contact menu, skills/hobbies sections, copy refinements; contrast and visual gates green | BUILD-01, E2E, A11Y-01, LH-01, CONTENT-01 |
 | MF-08 | Staging environment | webstg.diegopalla.com served from a second Pages repository, deployed manually from the `staging` branch, with the STAGING banner and noindex | BUILD-01, E2E, LANG-01, CONTENT-01 |
+| MF-09 | Staging-first delivery | Automatic PRs target staging, staging auto-deploys on merge, promote action to production, revert flow | BUILD-01, E2E, LANG-01, CONTENT-01 |
 
 ### Phase 2 — Backlog (each requires spec change + approval, ADR when it alters frozen decisions)
 
@@ -45,7 +46,7 @@ re-skin using variants B/C from ADR-005.
 
 ```mermaid
 flowchart LR
-  MF01[MF-01 foundations] --> MF02[MF-02 content + i18n] --> MF03[MF-03 design] --> MF04[MF-04 quality] --> MF05[MF-05 deploy + DNS] --> MF06[MF-06 astro 7 upgrade] --> MF07[MF-07 design polish: palette] --> MF08[MF-08 staging environment]
+  MF01[MF-01 foundations] --> MF02[MF-02 content + i18n] --> MF03[MF-03 design] --> MF04[MF-04 quality] --> MF05[MF-05 deploy + DNS] --> MF06[MF-06 astro 7 upgrade] --> MF07[MF-07 design polish: palette] --> MF08[MF-08 staging environment] --> MF09[MF-09 staging-first delivery]
 ```
 
 - The design (MF-03) styles the markup that MF-02 produces; quality gates (MF-04)
@@ -65,6 +66,7 @@ flowchart LR
 | MF-06 | 4 | M |
 | MF-07 | 8 | L |
 | MF-08 | 5 | M |
+| MF-09 | 5 | M |
 
 ## 5. Progress rules for the agent
 
