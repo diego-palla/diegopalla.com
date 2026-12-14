@@ -37,7 +37,7 @@ entire git history, not just the current tree.
 
 - Personal e-mail addresses (any of them), phone numbers, WhatsApp/Telegram handles.
 - Home address, exact workplace address, birth date, ID/document numbers, family data.
-- Credentials, tokens, keys of any kind (see also the `secret-audit` patterns in the `public-content-audit` skill).
+- Credentials, tokens, keys of any kind (see also the `secret-audit` patterns in the `public-content-audit` skill). The single exception is the Actions secret `STAGING_DEPLOY_TOKEN`: it lives in GitHub and only its name and scope are referenced (§4 rule 6).
 - Registrar and commercial data: domain provider name, renewal dates, pricing and any registrar account details (they live in the owner's private notes outside the repo, per `11-infrastructure.md`).
 - Client-confidential details from any employer or project (internal names, infra, incidents, budgets).
 - Internals of private repositories (`vault-manager`, `agentic-runner`): name-only references need explicit user approval first (progress.md pending point 4).
@@ -57,3 +57,9 @@ entire git history, not just the current tree.
 5. The owner's personal notes (registrar pricing, renewal decisions, conversation
    summaries) live **outside** this repository, in the parent local folder, and
    are never committed.
+6. **Actions secrets:** the repository's only secret is `STAGING_DEPLOY_TOKEN`
+   (ADR-007, 2026-12-14), created and stored by the owner in GitHub Actions. The
+   repository may contain its **name** and **scope** only: workflows reference
+   `${{ secrets.STAGING_DEPLOY_TOKEN }}` and the scope is documented in
+   `11-infrastructure.md §7`. Its value, any fragment of it, or a log that prints
+   it is forbidden.
