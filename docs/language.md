@@ -51,3 +51,8 @@ Acronyms and product names stay as they are: `DNS`, `CNAME`, `HTTPS`, `Lighthous
 The heuristic is intentionally simple (Spanish-only characters or a minimum number
 of Spanish function words). It can miss short snippets and flag loanwords; the
 allowlist and the marker handle the exceptions.
+
+Non-ASCII test data: outside the allowlisted content paths, write it as escapes
+(`"\u00e9"`) or use a non-Spanish character. The pre-commit hook
+(`.githooks/pre-commit`, enabled with `git config core.hooksPath .githooks`) runs
+this guard and a secret scan before every commit.

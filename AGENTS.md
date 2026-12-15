@@ -1,6 +1,7 @@
 # Project instructions — diegopalla.com personal website
 
 - Write every committed artifact in **English**: code, identifiers, comments, tests, documentation, configuration, workflow names and agent prompts. Conversation with the user can happen in Spanish or Galician; the repository is always English. The only exception is site copy, which ships in **Spanish, Galician and English** under `src/content/` and `src/i18n/` (policy and glossary: `docs/language.md`).
+- Non-ASCII test data outside the allowlisted content paths: write it as escapes (`"\u00e9"`) or with a non-Spanish character. See `docs/language.md`.
 - Read `docs/progress.md` before acting: that file, not the conversation, is the source of truth of the project state.
 - Run **one micro-phase at a time**. The trigger is `/flow MF-xx`, which selects the `orchestrator` agent.
 - Do not write code or touch CI/deploy outside the approved MF. If something outside the scope is needed, stop and ask.

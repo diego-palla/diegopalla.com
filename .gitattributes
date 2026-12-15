@@ -1,0 +1,2 @@
+# Keep the hooks LF so sh can execute them on Windows.
+.githooks/* text eol=lf

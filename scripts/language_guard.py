@@ -177,6 +177,28 @@ def scan() -> list[tuple[str, int, bool]]:
     return results
 
 
+def flagged_lines(path: Path) -> list[int]:
+    """Return the 1-based line numbers that look Spanish in a flagged file."""
+    text = read_text(path)
+    if text is None:
+        return []
+    numbers: list[int] = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        hits, accents = score(line)
+        if accents or hits:
+            numbers.append(number)
+    return numbers
+
+
+def _format_lines(path: Path, limit: int = 20) -> str:
+    """Render the flagged line numbers, capped to keep the output readable."""
+    numbers = flagged_lines(path)
+    shown = ",".join(str(number) for number in numbers[:limit])
+    if len(numbers) > limit:
+        shown += ",..."
+    return shown or "-"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -210,7 +232,9 @@ def main() -> int:
 
     if args.report or not args.check:
         for name, hits, accents in results:
-            print(f"{name}: words={hits} accents={accents}")
+            print(
+                f"{name}: words={hits} accents={accents} lines={_format_lines(ROOT / name)}"
+            )
         print(f"LANGUAGE_GUARD=REPORT files={len(results)}")
         return 0
 
@@ -224,7 +248,7 @@ def main() -> int:
     )
 
     for name in pending:
-        print(f"LANGUAGE_GUARD=SPANISH {name}")
+        print(f"LANGUAGE_GUARD=SPANISH {name} lines={_format_lines(ROOT / name)}")
     for name in stale:
         print(f"LANGUAGE_GUARD=STALE_ALLOWLIST {name}")
 
