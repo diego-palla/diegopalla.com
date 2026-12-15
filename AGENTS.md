@@ -1,6 +1,7 @@
 # Project instructions — diegopalla.com personal website
 
 - Write every committed artifact in **English**: code, identifiers, comments, tests, documentation, configuration, workflow names and agent prompts. Conversation with the user can happen in Spanish or Galician; the repository is always English. The only exception is site copy, which ships in **Spanish, Galician and English** under `src/content/` and `src/i18n/` (policy and glossary: `docs/language.md`).
+- Non-ASCII test data outside the allowlisted content paths: write it as escapes (`"\u00e9"`) or with a non-Spanish character. See `docs/language.md`.
 - Read `docs/progress.md` before acting: that file, not the conversation, is the source of truth of the project state.
 - Run **one micro-phase at a time**. The trigger is `/flow MF-xx`, which selects the `orchestrator` agent.
 - Do not write code or touch CI/deploy outside the approved MF. If something outside the scope is needed, stop and ask.
@@ -15,3 +16,5 @@
 - The ADRs (`docs/adr/`) are frozen decisions. If a finding changes one, stop, propose the change and wait for approval.
 - MF execution is local-first. The NAS agentic runner (`agentic-runner` repository) may execute MFs later, when credits allow; nothing in this repo may depend on it.
 - **Documentation stays current:** every change to scope, decisions, gates, tasks or project state updates the affected `docs/` files (including `progress.md`) in the same pull request. Stale documentation is a defect.
+
+- Keep `.agentic-runner.json` current: declare the services the test suite needs (`services`) and the paths agents must not modify (`protected_paths`) in the same change that adds or removes them.
