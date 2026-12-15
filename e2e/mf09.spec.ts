@@ -246,6 +246,12 @@ test.describe('revert (revert-staging.yml)', () => {
     expect(text).toMatch(/--base\s+staging/);
   });
 
+  test('merges the revert pull request it creates', () => {
+    const text = workflow('revert-staging.yml');
+    expect(text).toMatch(/gh pr merge/);
+    expect(text).toMatch(/--match-head-commit/);
+  });
+
   test('never pushes directly to staging', () => {
     expect(workflow('revert-staging.yml')).not.toMatch(
       /git push[^\n]*[\s:]staging(?:\s|$)/m,
